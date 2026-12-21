@@ -76,7 +76,7 @@ try {
   browser = await launchChrome();
 } catch (error) {
   const reason = launchErrorReason(error);
-  const message = `⚠ Pages not prerendered: Chrome could not start (${reason.trim()}). The site still works as a plain SPA.`;
+  const message = `Pages not prerendered: Chrome could not start (${reason.trim()}). The site still works as a plain SPA.`;
   if (process.env.PRERENDER_STRICT) {
     console.error(message);
     process.exit(1);
@@ -128,7 +128,7 @@ try {
 
       const actual = new URL(page.url()).pathname.replace(/\/$/, '') || '/';
       if (actual !== route) {
-        console.error(`✖ ${route} redirected to ${actual}`);
+        console.error(`Error: ${route} redirected to ${actual}`);
         failed = true;
         continue;
       }

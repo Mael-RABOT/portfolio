@@ -6,10 +6,11 @@
   "scripts": {
     "dev": "vite",
     "start": "vite --host 0.0.0.0 --port 5713",
-    "build": "tsc -b && npm run cv:pdf && vite build && npm run prerender",
+    "build": "tsc -b && node scripts/generate-cv.mjs --optional && vite build && npm run prerender",
     "lint": "eslint .",
     "preview": "vite preview",
     "cv:pdf": "node scripts/generate-cv.mjs",
+    "brand": "node scripts/generate-brand.mjs",
     "prerender": "node scripts/prerender.mjs"
   },
   "peerDependencies": {
@@ -21,7 +22,8 @@
     "@emotion/styled": "^11.14.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/ibm-plex-sans": "^5.3.0",
-    "@fontsource/space-grotesk": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/major-mono-display": "^5.3.1",
     "@mui/material": "^6.4.7",
     "i18next": "^24.2.2",
     "i18next-browser-languagedetector": "^8.0.4",

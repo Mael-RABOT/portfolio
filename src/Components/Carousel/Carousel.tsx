@@ -83,7 +83,7 @@ export const Carousel: React.FC<CarouselProps> = ({ items, label, altFor }) => {
   return (
     <div className="carousel" role="region" aria-roledescription="carousel" aria-label={label}>
       <div
-        className={`carousel__viewport chamfer ${count > 1 ? 'is-draggable' : ''}`}
+        className={`carousel__viewport ${count > 1 ? 'is-draggable' : ''}`}
         tabIndex={0}
         onKeyDown={onKeyDown}
         onPointerDown={onPointerDown}
@@ -114,13 +114,13 @@ export const Carousel: React.FC<CarouselProps> = ({ items, label, altFor }) => {
       {count > 1 && (
         <div className="carousel__controls">
           <button type="button" className="carousel__arrow" onClick={() => go(index - 1)} aria-label={t('carousel.prev')}>
-            <span aria-hidden="true">←</span>
+            {t('carousel.prev')}
           </button>
           <span className="carousel__counter" aria-live="polite">
             <span className="carousel__current">{pad(index + 1)}</span> / {pad(count)}
           </span>
           <button type="button" className="carousel__arrow" onClick={() => go(index + 1)} aria-label={t('carousel.next')}>
-            <span aria-hidden="true">→</span>
+            {t('carousel.next')}
           </button>
           <ol className="carousel__segments">
             {items.map((media, i) => (

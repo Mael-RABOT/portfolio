@@ -42,7 +42,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       try {
         localStorage.setItem(THEME_STORAGE_KEY, next);
       } catch {
-        // storage blocked (private mode…): the choice simply lasts for this visit
+        // storage blocked (private mode, for example): the choice simply lasts for this visit
       }
       return next;
     });

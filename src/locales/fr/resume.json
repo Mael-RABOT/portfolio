@@ -1,27 +1,26 @@
 {
   "header": {
     "eyebrow": "CV",
-    "title": "Expériences & formation",
-    "intro": "Ingénierie logicielle, robotique et mentorat : mon parcours jusqu'ici."
+    "title": "Expériences & formation"
   },
   "profile": {
     "title": "En bref",
     "location": "Lieu",
     "locationValue": "Paris, France",
     "role": "Actuellement",
-    "roleValue": "Mentor pédagogique à Epitech · Co-fondateur de Lucy-Robotics",
+    "roleValue": "Mentor pédagogique à Epitech, Co-fondateur de Lucy-Robotics",
     "focus": "Domaines",
     "focusValue": "Développement full-stack, robotique, IA, mentorat",
     "contact": "Contact"
   },
   "download": {
-    "en": "Resume · PDF en anglais",
-    "fr": "CV · PDF en français",
+    "en": "Resume, PDF en anglais",
+    "fr": "CV, PDF en français",
     "web": "Voir la version web de mon CV"
   },
   "experience": {
     "eyebrow": "Expériences",
-    "title": "Où j'ai travaillé",
+    "title": "Expériences",
     "info": "En bref",
     "links": "Liens",
     "stack": "Technologies",
@@ -30,6 +29,6 @@
   },
   "education": {
     "eyebrow": "Formation",
-    "title": "Où j'ai étudié"
+    "title": "Formation"
   }
 }

@@ -1,5 +1,4 @@
 import { createTheme } from '@mui/material/styles';
-import type { CSSObject } from '@mui/material/styles';
 import type { TypographyStyleOptions } from '@mui/material/styles/createTypography';
 import {
   cssColors,
@@ -12,60 +11,25 @@ import {
   letterSpacing,
   SPACING_BASE,
   shape,
-  motion,
 } from './theme.const';
 
-/**
- * Polygon cutting the top-right and bottom-left corners.
- * `size` is any CSS length (usually a `var(--shape-chamfer…)`).
- */
-export const chamferPath = (size: string): string =>
-  `polygon(0 0, calc(100% - ${size}) 0, 100% ${size}, 100% 100%, ${size} 100%, 0 calc(100% - ${size}))`;
-
-/**
- * Chamfered box with a 1px border that also follows the diagonal edges.
- * The border is a `::before` layer clipped to the outer shape, the fill is an
- * `::after` layer inset by the border width. Override `--chamfer-border` /
- * `--chamfer-bg` to recolour (e.g. on hover).
- */
-export const chamferBox = (size = 'var(--shape-chamfer)'): CSSObject => ({
-  position: 'relative',
-  isolation: 'isolate',
-  background: 'transparent',
-  border: 'none',
-  borderRadius: 0,
-  clipPath: chamferPath(size),
-  '--chamfer-border': cssColors.line,
-  '--chamfer-bg': cssColors.surface,
-  '&::before, &::after': {
-    content: '""',
-    position: 'absolute',
-    pointerEvents: 'none',
-    transition: `background-color ${motion.base}s ${motion.easing}`,
-  },
-  '&::before': {
-    inset: 0,
-    zIndex: -2,
-    backgroundColor: 'var(--chamfer-border)',
-    clipPath: chamferPath(size),
-  },
-  '&::after': {
-    inset: shape.borderWidth,
-    zIndex: -1,
-    backgroundColor: 'var(--chamfer-bg)',
-    // inner cut is ~0.6px smaller so the diagonal border is as thick as the straight ones
-    clipPath: chamferPath(`calc(${size} - 0.6px)`),
-  },
-});
-
+// Headings use the display font (one weight). Pass their text through `mm()` (src/theme/glyphs.ts).
 const heading = (fontSize: string): TypographyStyleOptions => ({
-  fontFamily: fonts.mono,
+  fontFamily: fonts.display,
   fontSize,
-  fontWeight: fontWeights.semiBold,
+  fontWeight: fontWeights.regular,
   lineHeight: lineHeights.tight,
-  letterSpacing: letterSpacing.tight,
+  letterSpacing: letterSpacing.normal,
   color: cssColors.text,
 });
+
+// Small display-font text (buttons, chips): also gets the hairline stroke in light theme (see App.css)
+const label = {
+  fontFamily: fonts.display,
+  fontWeight: fontWeights.regular,
+  letterSpacing: letterSpacing.normal,
+  textTransform: 'none' as const,
+};
 
 /**
  * MUI theme for one mode. The palette holds real colour values (MUI derives
@@ -116,65 +80,57 @@ export const createAppTheme = (mode: ThemeMode) => {
       body2: { fontSize: fontSizes.sm, lineHeight: lineHeights.normal },
       caption: { fontSize: fontSizes.xs, color: cssColors.textMuted },
       overline: {
-        fontFamily: fonts.mono,
+        ...label,
         fontSize: fontSizes.xs,
-        fontWeight: fontWeights.medium,
-        letterSpacing: letterSpacing.label,
         lineHeight: lineHeights.normal,
-        textTransform: 'uppercase',
-        color: cssColors.accent,
+        color: cssColors.textMuted,
       },
-      button: {
-        fontSize: fontSizes.sm,
-        fontWeight: fontWeights.medium,
-        letterSpacing: letterSpacing.wide,
-        textTransform: 'none',
-      },
+      button: { ...label, fontSize: fontSizes.sm },
     },
     components: {
       MuiCssBaseline: {
         styleOverrides: { body: { backgroundColor: cssColors.bg } },
       },
+      // a: outline, inverts on hover / contained: accent fill, inverts to the text colour on hover
       MuiButton: {
         defaultProps: { disableElevation: true, disableRipple: true },
         styleOverrides: {
           root: {
-            ...chamferBox('var(--shape-chamfer-sm)'),
             padding: '10px 20px',
+            borderRadius: 0,
             color: cssColors.text,
-            transition: `color ${motion.fast}s ${motion.easing}`,
-            // neutralise MUI's own variant backgrounds/borders, the pseudo layers draw everything
-            '&, &:hover, &:active': { backgroundColor: 'transparent', border: 'none', boxShadow: 'none' },
-            '&:focus-visible': { outline: 'none', '--chamfer-border': cssColors.accent },
-            '&.Mui-disabled': { color: cssColors.textSubtle },
+            border: `1px solid ${cssColors.text}`,
+            boxShadow: 'none',
+            transition: 'none',
+            '&:hover': { backgroundColor: cssColors.text, color: cssColors.bg, boxShadow: 'none' },
+            '&:focus-visible': { outline: `1px solid ${cssColors.accent}`, outlineOffset: '3px' },
+            '&.Mui-disabled': { color: cssColors.textSubtle, borderColor: cssColors.line },
           },
           contained: {
-            '--chamfer-border': cssColors.accent,
-            '--chamfer-bg': cssColors.accent,
+            backgroundColor: cssColors.accent,
+            borderColor: cssColors.accent,
             color: cssColors.onAccent,
-            '&:hover, &:focus-visible': {
-              '--chamfer-border': cssColors.accentLight,
-              '--chamfer-bg': cssColors.accentLight,
-            },
-            '&:focus-visible': { '--chamfer-border': cssColors.text },
+            '&:hover': { backgroundColor: cssColors.text, borderColor: cssColors.text, color: cssColors.bg },
           },
           outlined: {
-            '--chamfer-border': cssColors.lineStrong,
-            '--chamfer-bg': cssColors.bg,
-            '&:hover': { '--chamfer-border': cssColors.accent, color: cssColors.accent },
+            borderColor: cssColors.text,
+            '&:hover': { borderColor: cssColors.text },
           },
           text: {
-            '--chamfer-border': 'transparent',
-            '--chamfer-bg': 'transparent',
-            '&:hover': { color: cssColors.accent },
+            border: 'none',
+            padding: '10px 0',
+            '&:hover': { backgroundColor: 'transparent', color: cssColors.accentInk },
           },
         },
       },
+      // square hairline box
       MuiCard: {
         defaultProps: { elevation: 0 },
         styleOverrides: {
           root: {
-            ...chamferBox(),
+            borderRadius: 0,
+            backgroundColor: cssColors.bg,
+            border: `1px solid ${cssColors.lineStrong}`,
             overflow: 'visible',
           },
         },
@@ -197,34 +153,43 @@ export const createAppTheme = (mode: ThemeMode) => {
           root: { backgroundImage: 'none', borderRadius: 0 },
         },
       },
+      // tags: square hairline; filledPrimary = status, led by a solid accent square
       MuiChip: {
         styleOverrides: {
           root: {
+            ...label,
             borderRadius: 0,
-            fontFamily: fonts.mono,
             fontSize: fontSizes.xs,
-            height: 28,
+            height: 26,
           },
           outlined: {
-            borderColor: cssColors.line,
-            color: cssColors.textMuted,
+            borderColor: cssColors.lineStrong,
+            color: cssColors.text,
           },
           filledPrimary: {
-            backgroundColor: cssColors.accentSoft,
-            color: cssColors.accent,
+            backgroundColor: 'transparent',
+            color: cssColors.text,
+            border: `1px solid ${cssColors.lineStrong}`,
+            paddingLeft: 12,
+            position: 'relative',
+            '&::before': { content: '""', position: 'absolute', left: -1, top: -1, bottom: -1, width: 12, backgroundColor: cssColors.accent },
+            '& .MuiChip-label': { paddingLeft: 10 },
           },
         },
       },
       MuiDivider: {
         styleOverrides: { root: { borderColor: cssColors.line } },
       },
+      // c: underline only
       MuiLink: {
-        defaultProps: { underline: 'hover' },
+        defaultProps: { underline: 'always' },
         styleOverrides: {
           root: {
-            color: cssColors.accent,
-            textUnderlineOffset: '3px',
-            '&:hover': { color: cssColors.accentLight },
+            color: cssColors.text,
+            textDecorationColor: 'currentColor',
+            textDecorationThickness: '1px',
+            textUnderlineOffset: '4px',
+            '&:hover': { color: cssColors.accentInk },
           },
         },
       },

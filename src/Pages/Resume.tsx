@@ -1,12 +1,12 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router-dom";
-import { Box, Button, Card, CardContent, Chip, Link, Typography } from "@mui/material";
+import { Button, Chip, Link } from "@mui/material";
 import type { Education, Experience } from "../data/types";
-import { Reveal } from "../Components/Motion/Reveal";
 import { Carousel } from "../Components/Carousel/Carousel";
-import { SectionHeader, SplitSection } from "../Components/Section/Section";
+import { PageHead, Section } from "../Components/Section/Section";
 import { CONTACT, RESUME_PDF } from "../data/contact.data";
+import { mm } from "../theme/glyphs";
 import "./Pages.css";
 
 type Item = Experience | Education;
@@ -22,19 +22,19 @@ const Details: React.FC<{ item: Item; name: string }> = ({ item, name }) => {
 
     return (
         <>
-            {item.description && <Typography sx={{ mt: 1.5, whiteSpace: 'pre-line' }}>{item.description}</Typography>}
+            {item.description && <p className="entry__desc" style={{ whiteSpace: 'pre-line' }}>{item.description}</p>}
 
             {item.highlights && item.highlights.length > 0 && (
-                <ul className="dash-list" style={{ marginTop: 'var(--space-lg)' }}>
-                    {item.highlights.map((b, i) => <li key={i} className="muted">{b}</li>)}
+                <ul className="points" style={{ marginTop: 'var(--space-md)' }}>
+                    {item.highlights.map((b, i) => <li key={i}>{b}</li>)}
                 </ul>
             )}
 
             {item.facts && Object.keys(item.facts).length > 0 && (
-                <dl className="kv-grid" style={{ marginTop: 'var(--space-lg)' }}>
+                <dl className="table-rows" style={{ marginTop: 'var(--space-md)' }}>
                     {Object.entries(item.facts).map(([key, value]) => (
                         <div key={key}>
-                            <dt>{key}</dt>
+                            <dt>{mm(key)}</dt>
                             <dd>{value}</dd>
                         </div>
                     ))}
@@ -50,52 +50,45 @@ const Details: React.FC<{ item: Item; name: string }> = ({ item, name }) => {
             )}
 
             {item.links && item.links.length > 0 && (
-                <Box sx={{ mt: 2.5, display: 'flex', flexWrap: 'wrap', gap: 2 }}>
+                <ul className="link-rows" style={{ marginTop: 'var(--space-md)' }}>
                     {item.links.map((link) => (
-                        <Link key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" sx={{ fontSize: 'var(--size-sm)' }}>
-                            {link.label} ↗
-                        </Link>
+                        <li key={link.url}><Link href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</Link></li>
                     ))}
-                </Box>
+                </ul>
             )}
 
             {item.technologies && item.technologies.length > 0 && (
-                <Box sx={{ mt: 2.5, display: 'flex', flexWrap: 'wrap', gap: 1 }} role="list" aria-label={t('experience.stack')}>
-                    {item.technologies.map((tech) => <Chip role="listitem" key={tech} label={tech} variant="outlined" size="small" />)}
-                </Box>
+                <div className="tags" style={{ marginTop: 'var(--space-md)' }} role="list" aria-label={t('experience.stack')}>
+                    {item.technologies.map((tech) => <Chip role="listitem" key={tech} label={mm(tech)} variant="outlined" size="small" />)}
+                </div>
             )}
         </>
     );
 };
 
-const Timeline: React.FC<{ entries: TimelineEntry[] }> = ({ entries }) => {
-    return (
-        <ol className="timeline container">
-            {entries.map(({ item, title, organisation }) => (
-                <Reveal as="li" key={item.id} className="timeline__item">
-                    <span className="timeline__marker" aria-hidden="true" />
-                    <div className="timeline__meta">
-                        <div className="timeline__date">{item.duration}</div>
-                        <div className="timeline__org">
-                            {'website' in item && item.website ? (
-                                <a href={item.website} target="_blank" rel="noopener noreferrer">
-                                    {organisation} <span aria-hidden="true">↗</span>
-                                </a>
-                            ) : organisation}
-                        </div>
-                        <div className="timeline__place">
-                            {[item.location, 'contractType' in item && item.contractType].filter(Boolean).join(' · ')}
-                        </div>
+const Timeline: React.FC<{ entries: TimelineEntry[] }> = ({ entries }) => (
+    <ol className="timeline">
+        {entries.map(({ item, title, organisation }) => (
+            <li key={item.id} className="entry">
+                <div className="entry__meta">
+                    <div className="entry__date d">{item.duration}</div>
+                    <div className="entry__org d">
+                        {'website' in item && item.website ? (
+                            <a className="lnk" href={item.website} target="_blank" rel="noopener noreferrer">{mm(organisation)}</a>
+                        ) : mm(organisation)}
                     </div>
-                    <div>
-                        <Typography variant="h3" component="h3">{title}</Typography>
-                        <Details item={item} name={organisation} />
+                    <div className="entry__place muted">
+                        {[item.location, 'contractType' in item && item.contractType].filter(Boolean).join(', ')}
                     </div>
-                </Reveal>
-            ))}
-        </ol>
-    );
-};
+                </div>
+                <div>
+                    <h3 className="entry__title d">{mm(title)}</h3>
+                    <Details item={item} name={organisation} />
+                </div>
+            </li>
+        ))}
+    </ol>
+);
 
 const Resume: React.FC<{ experiences: Experience[], educations: Education[] }> = ({ experiences, educations }) => {
     const { t, i18n } = useTranslation('resume');
@@ -104,25 +97,17 @@ const Resume: React.FC<{ experiences: Experience[], educations: Education[] }> =
 
     return (
         <>
-            <SplitSection
-                tight
-                sticky={false}
-                label={t('header.eyebrow')}
-                aside={<SectionHeader level="h1" eyebrow={t('header.eyebrow')} title={t('header.title')} intro={t('header.intro')} />}
-            >
-                <Card>
-                    <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                        <Typography variant="overline" component="h2" sx={{ mb: 2.5 }}>{t('profile.title')}</Typography>
-                        <dl className="kv-grid">
-                            <div><dt>{t('profile.role')}</dt><dd>{t('profile.roleValue')}</dd></div>
-                            <div><dt>{t('profile.focus')}</dt><dd>{t('profile.focusValue')}</dd></div>
-                            <div><dt>{t('profile.location')}</dt><dd>{t('profile.locationValue')}</dd></div>
-                            <div>
-                                <dt>{t('profile.contact')}</dt>
-                                <dd><Link href={`mailto:${CONTACT.email}`}>{CONTACT.email}</Link></dd>
-                            </div>
+            <PageHead
+                title={t('header.title')}
+                label={t('profile.locationValue')}
+                lead={
+                    <>
+                        <dl className="rows">
+                            <div><dt className="muted">{t('profile.role')}</dt><dd>{t('profile.roleValue')}</dd></div>
+                            <div><dt className="muted">{t('profile.focus')}</dt><dd>{t('profile.focusValue')}</dd></div>
+                            <div><dt className="muted">{t('profile.contact')}</dt><dd><Link href={`mailto:${CONTACT.email}`}>{CONTACT.email}</Link></dd></div>
                         </dl>
-                        <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap', mt: 4 }}>
+                        <div className="actions" style={{ marginTop: 'var(--space-lg)' }}>
                             {downloads.map((lng, i) => (
                                 <Button
                                     key={lng}
@@ -130,34 +115,24 @@ const Resume: React.FC<{ experiences: Experience[], educations: Education[] }> =
                                     href={RESUME_PDF[lng].href}
                                     download={RESUME_PDF[lng].fileName}
                                 >
-                                    ↓ {t(`download.${lng}`)}
+                                    {mm(t(`download.${lng}`))}
                                 </Button>
                             ))}
-                        </Box>
+                        </div>
                         <Link component={RouterLink} to={`/cv/${preferred}`} sx={{ display: 'inline-block', mt: 2, fontSize: 'var(--size-sm)' }}>
-                            {t('download.web')} →
+                            {t('download.web')}
                         </Link>
-                    </CardContent>
-                </Card>
-            </SplitSection>
+                    </>
+                }
+            />
 
-            <section className="section" aria-labelledby="experience-title" style={{ paddingTop: 0 }}>
-                <div className="container" style={{ marginBottom: 'var(--space-xl)' }}>
-                    <SectionHeader eyebrow={t('experience.eyebrow')} title={<span id="experience-title">{t('experience.title')}</span>} />
-                </div>
-                <Timeline
-                    entries={experiences.map((item) => ({ item, title: item.position, organisation: item.company }))}
-                />
-            </section>
+            <Section id="experience" num="01" title={t('experience.title')}>
+                <Timeline entries={experiences.map((item) => ({ item, title: item.position, organisation: item.company }))} />
+            </Section>
 
-            <section className="section" aria-labelledby="education-title" style={{ paddingTop: 0 }}>
-                <div className="container" style={{ marginBottom: 'var(--space-xl)' }}>
-                    <SectionHeader eyebrow={t('education.eyebrow')} title={<span id="education-title">{t('education.title')}</span>} />
-                </div>
-                <Timeline
-                    entries={educations.map((item) => ({ item, title: item.degree, organisation: item.institution }))}
-                />
-            </section>
+            <Section id="education" num="02" title={t('education.title')}>
+                <Timeline entries={educations.map((item) => ({ item, title: item.degree, organisation: item.institution }))} />
+            </Section>
         </>
     );
 };

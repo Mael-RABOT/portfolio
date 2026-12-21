@@ -1,23 +1,22 @@
 {
   "hero": {
-    "eyebrow": "Ingénieur logiciel · Paris",
+    "eyebrow": "Ingénieur logiciel. Paris, France.",
     "name": "Maël Rabot",
     "tagline": "J'accompagne les étudiants d'<0>Epitech</0> dans leurs projets et je développe <1>Lucy</1>, un framework open source qui simplifie l'utilisation des robots.",
     "ctaWork": "Voir mes projets",
-    "ctaContact": "Me contacter",
-    "scroll": "Défiler"
+    "ctaContact": "Me contacter"
   },
   "tracks": {
     "eyebrow": "Aujourd'hui",
-    "title": "Deux activités, un même métier.",
+    "title": "Aujourd'hui",
     "intro": "Je partage mon temps entre l'accompagnement d'étudiants dans leurs projets à Epitech et le développement de Lucy, un framework robotique open source, avec Lucy-Robotics.",
     "more": "Voir le détail",
     "less": "Masquer le détail",
     "mentoring": {
       "label": "Accompagner",
       "role": "Mentor pédagogique",
-      "org": "Epitech International · Paris",
-      "summary": "J'accompagne des étudiants internationaux en échange et des étudiants en Master of Science (MSc 1 & 2) tout au long de leurs projets : revues de code, soutenances et suivi individuel. Mon objectif : les rendre autonomes face aux problèmes qu'ils rencontrent.",
+      "org": "Epitech International, Paris",
+      "summary": "J'accompagne des étudiants internationaux en échange et des étudiants en Master of Science (MSc 1 & 2) tout au long de leurs projets : revues de code, soutenances et suivi individuel.",
       "stats": [
         {
           "value": 150,
@@ -40,14 +39,14 @@
         "Revues de code et soutenances en C, C++, Python, TypeScript/Vue.js, Elixir et DevOps",
         "Mentorat socratique : autonomie, réflexion architecturale et méthodes de debug",
         "Suivi individuel : organisation, méthodes de travail et bien-être",
-        "En coulisses : préparation des plannings d'activités et coordination avec les autres services (responsables Erasmus, professeurs de français, administration…)"
+        "En coulisses : préparation des plannings d'activités et coordination avec les autres services (responsables Erasmus, professeurs de français, administration, etc.)"
       ],
       "link": "Voir l'expérience complète"
     },
     "building": {
       "label": "Construire",
       "role": "Co-fondateur & product manager",
-      "org": "Lucy-Robotics · Lucy",
+      "org": "Lucy-Robotics, Lucy",
       "summary": "Avec Lucy-Robotics, nous développons Lucy : un framework open source qui simplifie l'utilisation des robots, quel que soit le robot. Je travaille sur l'architecture et je pilote la feuille de route produit.",
       "stats": [
         {
@@ -78,14 +77,14 @@
   "lucy": {
     "eyebrow": "Projet phare",
     "title": "Lucy",
-    "subtitle": "> Une plateforme // N'importe quel robot",
+    "subtitle": "Une plateforme, n'importe quel robot.",
     "description": "Lucy est un framework robotique open source qui simplifie l'utilisation des robots. Son cœur exécute toute la logique ROS 2 et s'installe en quelques commandes sur macOS, Windows ou Linux. D'un côté, les robots (InMoov et le bras SO-101 aujourd'hui) ; de l'autre, les interfaces de contrôle : le Lucy Control Panel, une CLI, ou celle que vous construirez.",
     "status": "En développement actif",
     "cta": "Explorer le projet",
     "diagram": {
       "label": "Architecture de la stack Lucy",
       "hint": "Survolez ou sélectionnez un bloc pour en savoir plus.",
-      "install": "pixi + RoboStack · sans Docker",
+      "install": "pixi + RoboStack, sans Docker",
       "columns": {
         "interfaces": "Interfaces",
         "core": "Cœur de Lucy",
@@ -101,7 +100,7 @@
           "description": "Une interface en ligne de commande fournie avec Lucy, pour scripter et piloter rapidement depuis un terminal."
         },
         "huri": {
-          "title": "HuRI · IA",
+          "title": "HuRI, IA",
           "description": "Notre framework d'IA (conversation vocale, mémoire multi-niveaux, ancrage des gestes) transmet ses intentions au robot via Lucy."
         },
         "custom": {
@@ -151,8 +150,7 @@
   },
   "skills": {
     "eyebrow": "Boîte à outils",
-    "title": "Mes outils",
-    "intro": "Du C bas niveau aux interfaces web et à la robotique.",
+    "title": "Outils",
     "programmingLanguages": {
       "title": "Langages"
     },
@@ -182,7 +180,7 @@
   },
   "about": {
     "eyebrow": "À propos",
-    "title": "Au-delà du code",
+    "title": "À propos",
     "p1": "Je termine un Master en informatique à Epitech (avril 2027), après une année d'échange à l'université Chung-Ang de Séoul. Entre le mentorat et Lucy, mes journées se partagent entre la lecture du code des autres et la conception de logiciels qui doivent fonctionner sur du vrai matériel.",
     "p2": "À partir de 2027, je cherche un poste d'ingénieur logiciel en robotique ou dans l'outillage pour développeurs, dans une équipe où la revue de code et le mentorat font partie du métier. En dehors du travail : impression 3D et aviation.",
     "facts": [
@@ -201,9 +199,17 @@
     ]
   },
   "cta": {
-    "title": "Construisons quelque chose ensemble.",
+    "title": "Je cherche un poste à partir de 2027.",
     "text": "Ouvert aux postes en ingénierie logicielle, aux collaborations autour du mentorat et de la pédagogie, et aux projets de robotique.",
     "contact": "Me contacter",
     "resume": "Télécharger mon CV"
+  },
+  "sections": {
+    "intro": "Intro",
+    "today": "Aujourd'hui",
+    "lucy": "Lucy",
+    "tools": "Outils",
+    "about": "À propos",
+    "contact": "Contact"
   }
 }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cssColors as c, fonts } from '../../theme/theme.const';
+import { mm } from '../../theme/glyphs';
 
 // Colours go through `style` (CSS variables don't work in SVG presentation attributes)
 
@@ -24,7 +25,7 @@ interface DiagramNode {
   inner?: boolean;
 }
 
-// Layout (SVG units). Interfaces → core → robots, left to right.
+// Layout (SVG units). Interfaces, core, robots, left to right.
 const COL = {
   interfaces: { x: 10, w: 170 },
   core: { x: 250, w: 260 },
@@ -61,18 +62,15 @@ const EDGES = NODES.filter((n) => n.column !== 'core').map((n) => {
     : { node: n.id, ghost: n.ghost, d: `M ${CORE.x + CORE.w} ${y} L ${n.x} ${y}` };
 });
 
-const CUT = 10;
-
 // Text sizes in SVG units (the whole drawing scales with its container)
-const TEXT = { label: 11, small: 12, inner: 13, node: 14, title: 16 };
-const chamferPoints = ({ x, y, w, h }: { x: number; y: number; w: number; h: number }, cut = CUT) =>
-  [[x, y], [x + w - cut, y], [x + w, y + cut], [x + w, y + h], [x + cut, y + h], [x, y + h - cut]]
-    .map((p) => p.join(','))
-    .join(' ');
+const TEXT = { label: 11, small: 12, inner: 12, node: 11, title: 16 };
 
 const isCorePart = (id: NodeId) => id === 'core' || byId(id as Exclude<NodeId, 'core'>)?.column === 'core';
 
-/** Interactive architecture diagram of the Lucy stack. */
+/**
+ * Interactive architecture diagram of the Lucy stack: square hairline boxes, the selected block
+ * is inverted. Selecting is instant (no animation).
+ */
 const LucyDiagram: React.FC = () => {
   const { t } = useTranslation('home');
   const [active, setActive] = useState<NodeId>('core');
@@ -91,21 +89,15 @@ const LucyDiagram: React.FC = () => {
     { column: 'robots', ids: ['inmoov', 'so101', 'more'] },
   ];
 
+  const coreOn = active === 'core';
+
   return (
-    <figure className="diagram chamfer" aria-label={t('lucy.diagram.label')}>
+    <figure className="diagram box" aria-label={t('lucy.diagram.label')}>
       {/* Desktop / tablet: SVG diagram */}
       <svg viewBox="0 0 760 370" className="diagram__svg" role="presentation">
         {(['interfaces', 'core', 'robots'] as Column[]).map((column) => (
-          <text
-            key={column}
-            x={COL[column].x}
-            y={24}
-            style={{ fill: c.accent }}
-            fontFamily={fonts.mono}
-            fontSize={TEXT.label}
-            letterSpacing="0.14em"
-          >
-            {t(`lucy.diagram.columns.${column}`).toUpperCase()}
+          <text key={column} x={COL[column].x} y={24} style={{ fill: c.textMuted }} fontFamily={fonts.display} fontSize={TEXT.label}>
+            {mm(t(`lucy.diagram.columns.${column}`))}
           </text>
         ))}
 
@@ -113,7 +105,7 @@ const LucyDiagram: React.FC = () => {
           <path
             key={edge.node}
             d={edge.d}
-            style={{ stroke: edgeLit(edge.node) ? c.accent : c.lineStrong }}
+            style={{ stroke: edgeLit(edge.node) ? c.text : c.lineStrong }}
             strokeDasharray={edge.ghost ? '3 4' : undefined}
             fill="none"
             strokeWidth={1}
@@ -121,26 +113,23 @@ const LucyDiagram: React.FC = () => {
         ))}
 
         {/* Core block */}
-        <g className="diagram__node" tabIndex={0} role="button" aria-pressed={active === 'core'} aria-label={title('core')} {...select('core')}>
-          <polygon
-            points={chamferPoints(CORE, 14)}
-            style={{
-              fill: active === 'core' ? c.accentSoft : c.surface,
-              stroke: isCorePart(active) ? c.accent : c.lineStrong,
-            }}
+        <g className="diagram__node" tabIndex={0} role="button" aria-pressed={coreOn} aria-label={title('core')} {...select('core')}>
+          <rect
+            x={CORE.x} y={CORE.y} width={CORE.w} height={CORE.h}
+            style={{ fill: coreOn ? c.text : c.bg, stroke: isCorePart(active) ? c.text : c.lineStrong }}
             strokeWidth={1}
           />
-          <text x={CORE.x + 16} y={CORE.y + 28} style={{ fill: active === 'core' ? c.accent : c.text }} fontFamily={fonts.body} fontSize={TEXT.title} fontWeight={600}>
-            {title('core')}
+          <text x={CORE.x + 16} y={CORE.y + 30} style={{ fill: coreOn ? c.bg : c.text }} fontFamily={fonts.display} fontSize={TEXT.title}>
+            {mm(title('core'))}
           </text>
-          <text x={CORE.x + 16} y={CORE.y + 48} style={{ fill: c.textMuted }} fontFamily={fonts.body} fontSize={TEXT.small}>
-            ROS 2 · C++ · Rust · Python
+          <text x={CORE.x + 16} y={CORE.y + 50} style={{ fill: coreOn ? c.bg : c.textMuted }} fontFamily={fonts.body} fontSize={TEXT.small}>
+            ROS 2, C++, Rust, Python
           </text>
-          <text x={CORE.x + 16} y={CORE.y + 256} style={{ fill: c.textMuted }} fontFamily={fonts.body} fontSize={TEXT.small}>
+          <text x={CORE.x + 16} y={CORE.y + 256} style={{ fill: coreOn ? c.bg : c.textMuted }} fontFamily={fonts.body} fontSize={TEXT.small}>
             {t('lucy.diagram.install')}
           </text>
-          <text x={CORE.x + 16} y={CORE.y + 276} style={{ fill: c.textMuted }} fontFamily={fonts.body} fontSize={TEXT.small}>
-            macOS · Windows · Linux
+          <text x={CORE.x + 16} y={CORE.y + 276} style={{ fill: coreOn ? c.bg : c.textMuted }} fontFamily={fonts.body} fontSize={TEXT.small}>
+            macOS, Windows, Linux
           </text>
         </g>
 
@@ -156,11 +145,11 @@ const LucyDiagram: React.FC = () => {
               aria-label={title(node.id)}
               {...select(node.id)}
             >
-              <polygon
-                points={chamferPoints(node, node.inner ? 7 : CUT)}
+              <rect
+                x={node.x} y={node.y} width={node.w} height={node.h}
                 style={{
-                  fill: selected ? c.accentSoft : node.inner ? c.bg : c.surface,
-                  stroke: selected ? c.accent : node.ghost ? c.line : c.lineStrong,
+                  fill: selected ? c.text : c.bg,
+                  stroke: selected ? c.text : node.ghost ? c.lineStrong : c.text,
                 }}
                 strokeDasharray={node.ghost ? '4 4' : undefined}
                 strokeWidth={1}
@@ -170,11 +159,11 @@ const LucyDiagram: React.FC = () => {
                 y={centerY(node)}
                 textAnchor="middle"
                 dominantBaseline="central"
-                style={{ fill: selected ? c.accent : node.ghost ? c.textMuted : c.text }}
-                fontFamily={fonts.body}
+                style={{ fill: selected ? c.bg : node.ghost ? c.textMuted : c.text }}
+                fontFamily={node.inner ? fonts.body : fonts.display}
                 fontSize={node.inner ? TEXT.inner : TEXT.node}
               >
-                {title(node.id)}
+                {node.inner ? title(node.id) : mm(title(node.id))}
               </text>
             </g>
           );
@@ -185,7 +174,7 @@ const LucyDiagram: React.FC = () => {
       <div className="diagram__stack">
         {groups.map((group, gi) => (
           <div key={group.column} className="diagram__group">
-            <span className="diagram__group-label">{t(`lucy.diagram.columns.${group.column}`)}</span>
+            <span className="diagram__group-label dlabel">{mm(t(`lucy.diagram.columns.${group.column}`))}</span>
             <div className="diagram__chips">
               {group.ids.map((id) => (
                 <button
@@ -205,7 +194,7 @@ const LucyDiagram: React.FC = () => {
       </div>
 
       <figcaption className="diagram__caption" aria-live="polite">
-        <strong>{title(active)}</strong>
+        <strong className="d">{mm(title(active))}</strong>
         <p className="muted">{t(`lucy.diagram.nodes.${active}.description`)}</p>
         <p className="diagram__hint">{t('lucy.diagram.hint')}</p>
       </figcaption>

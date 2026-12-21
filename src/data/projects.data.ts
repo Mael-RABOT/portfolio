@@ -48,7 +48,7 @@ Software is licensed under GPL-3.0; hardware contributions follow InMoov's CC BY
       Team: "6 Master's (M2) students",
       Started: 'October 2024',
       Codebase: '~20 repositories',
-      Status: 'SO-101 support added in Sept. 2026 · 2 beta tests done · v1 targeted for Q1 2027',
+      Status: 'SO-101 support added in Sept. 2026, 2 beta tests done, v1 targeted for Q1 2027',
     },
     fr: {
       type: 'Framework robotique',
@@ -57,7 +57,7 @@ Software is licensed under GPL-3.0; hardware contributions follow InMoov's CC BY
         Équipe: '6 étudiants en Master 2',
         Début: 'Octobre 2024',
         Code: '~20 dépôts',
-        Statut: 'Support du SO-101 ajouté en sept. 2026 · 2 bêta-tests réalisés · v1 prévue pour le T1 2027',
+        Statut: 'Support du SO-101 ajouté en sept. 2026, 2 bêta-tests réalisés, v1 prévue pour le T1 2027',
       },
       description: `> Une plateforme // N'importe quel robot
 

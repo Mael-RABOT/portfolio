@@ -5,7 +5,7 @@ import { SITE_URL } from '../../data/contact.data';
 import type { Language, Project } from '../../data/types';
 import { stripLang, toLanguage, withLang } from '../../i18n/locale';
 
-// Route → key under `seo` in navigation.json. Unknown paths are the 404 page.
+// Route to key under `seo` in navigation.json. Unknown paths are the 404 page.
 const PAGES: Record<string, string> = {
   '/': 'home',
   '/projects': 'projects',

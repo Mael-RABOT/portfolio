@@ -1,15 +1,16 @@
 /**
  * Generates the downloadable CV PDFs from the HTML CV (/cv/en, /cv/fr).
  *
- *   npm run cv:pdf        (also runs automatically before `vite build`)
+ *   npm run cv:pdf        regenerate the PDFs; fails loudly if Chrome cannot start
+ *   (also runs during `npm run build`, with --optional: there a missing Chrome only skips this step)
  *
  * Prints each CV page with headless Chrome (served by a temporary Vite dev
  * server) and writes the PDFs to public/ (paths come from RESUME_PDF in
  * src/data/contact.data.ts). Fails if the French CV does not fit on one page.
  *
- * Chrome: see chrome.mjs (bundled Chrome, else a system Chromium). If none can
- * start, point PUPPETEER_EXECUTABLE_PATH at one, or let the script skip: the PDFs committed in public/ are
- * kept and the build continues. Set CV_PDF_STRICT=1 to make that a hard error.
+ * Chrome: see chrome.mjs (bundled Chrome, else a system Chrome, Chromium or Edge). If none can
+ * start, point PUPPETEER_EXECUTABLE_PATH at one. With --optional the script then skips: the PDFs
+ * committed in public/ are kept and the build continues.
  */
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -27,15 +28,15 @@ try {
 } catch (error) {
   const reason = launchErrorReason(error);
   const message = [
-    `⚠ CV PDFs not regenerated: Chrome could not start (${reason.trim()}).`,
-    '  The PDFs committed in public/ are kept. To regenerate them, run `npm run cv:pdf` on a machine',
-    '  where Chrome works, or set PUPPETEER_EXECUTABLE_PATH to a system Chromium.',
+    `CV PDFs not regenerated: Chrome could not start (${reason.trim()}).`,
+    '  Install Chrome, or set PUPPETEER_EXECUTABLE_PATH to a Chrome / Chromium / Edge executable,',
+    '  then run `npm run cv:pdf` again.',
   ].join('\n');
-  if (process.env.CV_PDF_STRICT) {
+  if (!process.argv.includes('--optional')) {
     console.error(message);
     process.exit(1);
   }
-  console.warn(message);
+  console.warn(`${message}\n  The PDFs committed in public/ are kept.`);
   process.exit(0);
 }
 
@@ -75,7 +76,7 @@ try {
     console.log(`CV ${lang}: ${out} (${pages} page${pages > 1 ? 's' : ''})`);
 
     if (pages > MAX_PAGES[lang]) {
-      console.error(`✖ The ${lang.toUpperCase()} CV must fit on ${MAX_PAGES[lang]} page(s) but has ${pages}: shorten src/data/cv.data.ts.`);
+      console.error(`Error: the ${lang.toUpperCase()} CV must fit on ${MAX_PAGES[lang]} page(s) but has ${pages}: shorten src/data/cv.data.ts.`);
       failed = true;
     }
   }

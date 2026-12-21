@@ -6,8 +6,8 @@ import type { Language } from '../../data/types';
 import './Cv.css';
 
 const TOOLBAR: Record<Language, { back: string; download: string; other: string }> = {
-  en: { back: '← Back to the website', download: '↓ Download PDF', other: 'Version française' },
-  fr: { back: '← Retour au site', download: '↓ Télécharger le PDF', other: 'English version' },
+  en: { back: 'Back to the website', download: 'Download PDF', other: 'Version française' },
+  fr: { back: 'Retour au site', download: 'Télécharger le PDF', other: 'English version' },
 };
 
 const Entry: React.FC<{ entry: CvEntry; compact?: boolean }> = ({ entry, compact }) => (
@@ -16,9 +16,8 @@ const Entry: React.FC<{ entry: CvEntry; compact?: boolean }> = ({ entry, compact
       {entry.title}
       {entry.org && (
         <>
-          {' '}
           <span className="cv-entry__org">
-            <span className="cv-entry__sep">{'· '}</span>
+            <span className="cv-entry__sep">{', '}</span>
             {entry.url ? <a href={entry.url}>{entry.org}</a> : entry.org}
           </span>
         </>
@@ -52,7 +51,7 @@ const CvPage: React.FC = () => {
   useEffect(() => {
     if (!language) return;
     const previous = document.title;
-    document.title = language === 'fr' ? 'Maël Rabot · CV' : 'Maël Rabot · Resume';
+    document.title = language === 'fr' ? 'Maël Rabot | CV' : 'Maël Rabot | Resume';
     return () => { document.title = previous; };
   }, [language]);
 
@@ -74,6 +73,8 @@ const CvPage: React.FC = () => {
       </nav>
 
       <article className="cv-sheet" lang={language}>
+        {/* first A4 page (on screen it keeps a full page height, so page 2 starts where the PDF starts it) */}
+        <div className={cv.projectsPlacement === 'nextPage' ? 'cv-page1' : undefined}>
         <header className="cv-header">
           <div>
             <h1 className="cv-header__name">
@@ -127,6 +128,7 @@ const CvPage: React.FC = () => {
             </Section>
           </aside>
         </div>
+        </div>
 
         {/* Continuation page: full width, no side column */}
         {cv.projectsPlacement === 'nextPage' && (
@@ -137,7 +139,7 @@ const CvPage: React.FC = () => {
             {cv.extra?.map((section) => (
               <Section key={section.title} title={section.title}>
                 {section.entries?.map((e) => <Entry key={e.title + e.org} entry={e} />)}
-                {section.items && <p className="cv-inline-list">{section.items.join(' · ')}</p>}
+                {section.items && <p className="cv-inline-list">{section.items.join(', ')}</p>}
               </Section>
             ))}
           </div>

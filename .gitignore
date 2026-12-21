@@ -26,3 +26,6 @@ dist-ssr
 
 .env
 graphify-out/
+# Local-only design work (not pushed)
+CLAUDE.local.md
+lab/

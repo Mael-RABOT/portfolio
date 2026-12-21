@@ -1,23 +1,22 @@
 {
   "hero": {
-    "eyebrow": "Software engineer · Paris",
+    "eyebrow": "Software engineer. Paris, France.",
     "name": "Maël Rabot",
     "tagline": "I mentor developers at <0>Epitech</0> and build <1>Lucy</1>, an open-source framework that makes robots simpler to use.",
     "ctaWork": "See my work",
-    "ctaContact": "Get in touch",
-    "scroll": "Scroll"
+    "ctaContact": "Get in touch"
   },
   "tracks": {
     "eyebrow": "Today",
-    "title": "Two tracks, one craft.",
+    "title": "Today",
     "intro": "My time is split between mentoring students through their projects at Epitech and building Lucy, an open-source robotics framework, with Lucy-Robotics.",
     "more": "Show details",
     "less": "Hide details",
     "mentoring": {
       "label": "Mentoring",
       "role": "Pedagogical mentor",
-      "org": "Epitech International · Paris",
-      "summary": "I mentor international exchange students and Master of Science (MSc 1 & 2) students throughout their projects: code reviews, project defenses and one-to-one follow-up. My goal: helping them become autonomous in solving the problems they face.",
+      "org": "Epitech International, Paris",
+      "summary": "I mentor international exchange students and Master of Science (MSc 1 & 2) students throughout their projects: code reviews, project defenses and one-to-one follow-up.",
       "stats": [
         {
           "value": 150,
@@ -40,14 +39,14 @@
         "Code reviews and project defenses in C, C++, Python, TypeScript/Vue.js, Elixir and DevOps",
         "Socratic mentoring: building autonomy, architectural thinking and debugging habits",
         "Individual follow-up: organisation, work habits and well-being",
-        "Behind the scenes: preparing activity schedules and coordinating with other teams (Erasmus managers, French teachers, administration…)"
+        "Behind the scenes: preparing activity schedules and coordinating with other teams (Erasmus managers, French teachers, administration, etc.)"
       ],
       "link": "See the full experience"
     },
     "building": {
       "label": "Building",
       "role": "Co-founder & product manager",
-      "org": "Lucy-Robotics · Lucy",
+      "org": "Lucy-Robotics, Lucy",
       "summary": "With Lucy-Robotics, we build Lucy: an open-source framework that makes robots simpler to use, whatever the robot. I work on the architecture and lead the product roadmap.",
       "stats": [
         {
@@ -78,14 +77,14 @@
   "lucy": {
     "eyebrow": "Featured project",
     "title": "Lucy",
-    "subtitle": "> One platform // Any robot",
+    "subtitle": "One platform, any robot.",
     "description": "Lucy is an open-source robotics framework that makes robots simpler to use. Its core runs all the ROS 2 logic and installs in a few commands on macOS, Windows or Linux. Robots plug in on one side (InMoov and the SO-101 arm today), control interfaces on the other: the Lucy Control Panel, a CLI, or one you build yourself.",
     "status": "Active development",
     "cta": "Explore the project",
     "diagram": {
       "label": "Architecture of the Lucy stack",
       "hint": "Hover or select a block to learn more.",
-      "install": "pixi + RoboStack · no Docker",
+      "install": "pixi + RoboStack, no Docker",
       "columns": {
         "interfaces": "Interfaces",
         "core": "Lucy core",
@@ -101,7 +100,7 @@
           "description": "A command-line interface shipped with Lucy, for scripting and quick control from a terminal."
         },
         "huri": {
-          "title": "HuRI · AI",
+          "title": "HuRI, AI",
           "description": "Our AI framework (speech-to-speech, multi-layer memory, gesture grounding) sends its intentions to the robot through Lucy."
         },
         "custom": {
@@ -151,8 +150,7 @@
   },
   "skills": {
     "eyebrow": "Toolbox",
-    "title": "What I work with",
-    "intro": "From low-level C to web interfaces and robotics.",
+    "title": "Tools",
     "programmingLanguages": {
       "title": "Languages"
     },
@@ -182,7 +180,7 @@
   },
   "about": {
     "eyebrow": "About",
-    "title": "Beyond the code",
+    "title": "About",
     "p1": "I'm finishing a Master's in computer science at Epitech (April 2027), after an exchange year at Chung-Ang University in Seoul. Between mentoring and Lucy, my days go to reading other people's code and designing software that has to work on real hardware.",
     "p2": "From 2027, I'm looking for a software engineering role in robotics or developer tooling, on a team where code review and mentoring are part of the job. Outside work: 3D printing and aviation.",
     "facts": [
@@ -201,9 +199,17 @@
     ]
   },
   "cta": {
-    "title": "Let's build something together.",
+    "title": "Looking for a job from 2027.",
     "text": "Open to software engineering roles, mentoring and pedagogy collaborations, and robotics projects.",
     "contact": "Contact me",
     "resume": "Download my resume"
+  },
+  "sections": {
+    "intro": "Intro",
+    "today": "Today",
+    "lucy": "Lucy",
+    "tools": "Tools",
+    "about": "About",
+    "contact": "Contact"
   }
 }

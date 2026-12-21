@@ -1,7 +1,7 @@
 {
   "header": {
     "eyebrow": "Contact",
-    "title": "Let's talk.",
+    "title": "Contact",
     "intro": "Whether it's a role, a mentoring collaboration or a robotics project, I'm happy to hear about it. Email is the fastest way to reach me."
   },
   "availability": {
@@ -13,7 +13,7 @@
   "channels": {
     "label": "Contact channels",
     "email": {
-      "label": "Email · recommended",
+      "label": "Email, recommended",
       "send": "Send an email",
       "copy": "Copy",
       "copied": "Copied",
@@ -27,5 +27,8 @@
       "label": "GitHub",
       "action": "Browse code"
     }
+  },
+  "sections": {
+    "channels": "Channels"
   }
 }
