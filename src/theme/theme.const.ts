@@ -4,7 +4,7 @@
  * Edit the values below to retheme the site. Every token is:
  *  - consumed by the MUI theme (src/theme/theme.ts), and
  *  - exposed as a CSS custom property on :root (see `cssVariables` at the bottom),
- *    so plain CSS files use `var(--color-accent)`, `var(--shape-chamfer)`, etc.
+ *    so plain CSS files use `var(--color-accent)`, `var(--layout-aside)`, etc.
  *    and never hold literal values.
  *
  * CSS variable naming: `--<group>-<key>` in kebab-case, e.g.
@@ -48,20 +48,20 @@ export type ThemeMode = 'dark' | 'light';
 export const DEFAULT_THEME: ThemeMode = 'dark';
 export const THEME_STORAGE_KEY = 'theme';
 
-const PARCHMENT = '#F7F1E5'; // warm off-white: text in dark mode, background in light mode
-const INK = '#1B1A17';       // warm near-black: text in light mode
+const PARCHMENT = '#F7F1E5'; // warm off-white: printable CV highlight
+const INK = '#1B1A17';       // warm near-black: printable CV text
 
 interface PaletteBase {
   bg: string;            // page canvas
   surface: string;       // boxes / cards
   surfaceRaised: string; // tooltips, hovered rows
   text: string;          // all readable text
-  accent: string;        // links, CTAs, active states
+  accent: string;        // fills: buttons, status squares, markers
+  accentInk: string;     // accent as text on the background
   accentHover: string;   // accent on hover
   onAccent: string;      // text on an accent fill
   error: string;
   warning: string;
-  gridAlpha: number;     // opacity of the dotted background grid
 }
 
 const buildPalette = (b: PaletteBase) => ({
@@ -74,15 +74,14 @@ const buildPalette = (b: PaletteBase) => ({
   textSubtle: rgba(b.text, 0.45),
 
   accent: b.accent,
+  accentInk: b.accentInk, // accent used as text (readable on bg)
   accentLight: b.accentHover,
   accentDark: adjustBrightness(b.accent, -12),
   accentSoft: rgba(b.accent, 0.12),
   onAccent: b.onAccent,
 
-  line: rgba(b.text, 0.12),
-  lineStrong: rgba(b.text, 0.24),
-
-  gridLine: rgba(b.text, b.gridAlpha),
+  line: rgba(b.text, 0.14),
+  lineStrong: rgba(b.text, 0.3),
 
   error: b.error,
   warning: b.warning,
@@ -90,30 +89,31 @@ const buildPalette = (b: PaletteBase) => ({
 
 export type Palette = ReturnType<typeof buildPalette>;
 
+// Mono + safety orange (lab round 1, palette B)
 export const palettes: Record<ThemeMode, Palette> = {
   dark: buildPalette({
-    bg: '#0E0E0F',
-    surface: '#151517',
-    surfaceRaised: '#1D1D20',
-    text: PARCHMENT,
-    accent: '#FF8A3D',      // warm amber
-    accentHover: '#FFA061',
-    onAccent: '#0E0E0F',
+    bg: '#0A0A0A',
+    surface: '#141414',
+    surfaceRaised: '#1C1C1C',
+    text: '#EDEDEA',
+    accent: '#FF5F00',      // safety orange
+    accentInk: '#FF7A2E',
+    accentHover: '#FF7A2E',
+    onAccent: '#0A0A0A',
     error: '#FF5C5C',
     warning: '#FFC24B',
-    gridAlpha: 0.12,
   }),
   light: buildPalette({
-    bg: PARCHMENT,          // off-white, not pure white
-    surface: '#FBF8F1',
+    bg: '#F1F1EE',
+    surface: '#FAFAF8',
     surfaceRaised: '#FFFFFF',
-    text: INK,
-    accent: '#C2560F',      // darker amber: AA contrast on parchment
-    accentHover: '#A8480A',
-    onAccent: '#FFFDF8',
+    text: '#0F0F0F',
+    accent: '#FF5F00',
+    accentInk: '#B83F00',   // darker orange: AA contrast as text on the light background
+    accentHover: '#E25400',
+    onAccent: '#0A0A0A',
     error: '#C62828',
     warning: '#9A5B00',
-    gridAlpha: 0.12,
   }),
 };
 
@@ -131,12 +131,15 @@ export const cssColors = Object.fromEntries(
 // 2. TYPOGRAPHY
 // ============================================================================
 export const fonts = {
+  // Name, titles, nav, labels. Typed lowercase it renders clean capitals; see src/theme/glyphs.ts
+  display: "'Major Mono Display', ui-monospace, monospace",
   // Body and UI text
-  body: "'Space Grotesk', 'Segoe UI', Arial, sans-serif",
-  // Printable CV only (denser and more readable on paper)
+  body: "'JetBrains Mono', ui-monospace, 'Courier New', monospace",
+  // Numbers, code
+  mono: "'JetBrains Mono', ui-monospace, 'Courier New', monospace",
+  // Printable CV only (sober, readable on paper)
   sans: "'IBM Plex Sans', 'Segoe UI', Arial, sans-serif",
-  // Headings, labels, dates and numbers
-  mono: "'IBM Plex Mono', ui-monospace, 'Courier New', monospace",
+  cvMono: "'IBM Plex Mono', ui-monospace, 'Courier New', monospace",
 } as const;
 
 export const fontWeights = {
@@ -187,31 +190,25 @@ export const spacing = {
   lg: `${SPACING_BASE * 3}px`,    // 24
   xl: `${SPACING_BASE * 5}px`,    // 40
   xxl: `${SPACING_BASE * 8}px`,   // 64
-  section: 'clamp(72px, 10vw, 136px)',
+  section: 'clamp(64px, 8vw, 112px)',
 } as const;
 
 export const layout = {
   maxWidth: '1200px',
-  gutter: 'clamp(16px, 4vw, 40px)',
-  navHeight: '64px',
-  columnGap: 'clamp(32px, 6vw, 96px)',
+  gutter: 'clamp(16px, 4vw, 48px)',
+  navHeight: '64px',      // mobile top strip
+  railWidth: '240px',     // fixed side rail (desktop)
+  aside: '34%',           // left column of every section; the column guide sits on its edge
+  columnGap: 'clamp(24px, 4vw, 48px)',
 } as const;
 
 // ============================================================================
-// 4. SHAPE (chamfered corners: top-right & bottom-left)
+// 4. SHAPE: square hairline boxes, folder tabs, inverted number blocks
 // ============================================================================
 export const shape = {
-  chamfer: '14px',      // Cards, panels
-  chamferSm: '8px',     // Buttons, small boxes
   borderWidth: '1px',
+  tabHeight: '24px',    // folder-tab label (home only)
   radius: 0,
-} as const;
-
-// ============================================================================
-// 4b. BACKGROUND GRID (colour: palettes.*.gridLine)
-// ============================================================================
-export const grid = {
-  size: 56, // px between grid lines
 } as const;
 
 // ============================================================================
@@ -232,12 +229,11 @@ export const cv = {
 // ============================================================================
 // 6. MOTION
 // ============================================================================
+// No animation on the site: state changes are instant, only hover/focus give feedback.
 export const motion = {
-  fast: 0.15,     // seconds: hover colours
-  base: 0.3,      // expand/collapse, carousel slide
-  reveal: 0.5,    // fade-up on scroll
-  theme: 0.25,    // light/dark crossfade
-  easing: 'ease-out',
+  fast: 0,
+  base: 0,
+  easing: 'linear',
 } as const;
 
 // ============================================================================
@@ -246,9 +242,8 @@ export const motion = {
 const toCssValue = (group: string, value: unknown): string | null => {
   if (typeof value === 'string') return value;
   if (typeof value === 'number') {
-    // motion numbers are seconds, grid numbers are px, everything else stays unitless
+    // motion numbers are seconds, everything else stays unitless
     if (group === 'motion') return `${value}s`;
-    if (group === 'grid') return `${value}px`;
     return String(value);
   }
   return null;
@@ -273,7 +268,6 @@ export const cssVariables = toVariables({
   space: spacing,
   layout,
   shape,
-  grid,
   motion,
   cv,
 });
@@ -287,7 +281,7 @@ export const themeVariables: Record<ThemeMode, Record<string, string>> = {
 const declarations = (vars: Record<string, string>) =>
   Object.entries(vars).map(([name, value]) => `  ${name}: ${value};`).join('\n');
 
-/** Stylesheet: shared tokens on :root, colours scoped by <html data-theme="…">. */
+/** Stylesheet: shared tokens on :root, colours scoped by <html data-theme>. */
 export const themeStylesheet = (): string =>
   [
     `:root {\n${declarations(cssVariables)}\n}`,
@@ -323,7 +317,6 @@ export const THEME_CONFIG = {
   spacing,
   layout,
   shape,
-  grid,
   motion,
 } as const;
 

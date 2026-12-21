@@ -1,8 +1,12 @@
 /* ============================================================================
    Global styles
    Every value comes from a CSS variable generated from src/theme/theme.const.ts
-   (--color-*, --size-*, --space-*, --layout-*, --shape-*, --grid-*, --motion-*).
+   (--color-*, --font-*, --size-*, --space-*, --layout-*, --shape-*).
    Do not hard-code colours or sizes here: add a token instead.
+
+   Design rules (lab rounds 1 to 4): no animation (hover/focus feedback only),
+   square hairline boxes, Major Mono Display for display text (see src/theme/glyphs.ts),
+   one column guide on the edge of the left column.
    ============================================================================ */
 
 *,
@@ -13,25 +17,9 @@
   box-sizing: border-box;
 }
 
-/* The page background lives on <html> only: a body background would paint
-   over the grid below. */
 html {
   background-color: var(--color-bg);
   -webkit-text-size-adjust: 100%;
-}
-
-/* Faint static background grid, dotted lines: the colour fills the layer and an
-   SVG pattern masks it (so it follows the theme without touching the SVG). */
-html::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-color: var(--color-grid-line);
-  --grid-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cpath d='M56 .5H.5V56' fill='none' stroke='%23000' stroke-dasharray='1 5'/%3E%3C/svg%3E");
-  -webkit-mask: var(--grid-pattern) 0 0 / var(--grid-size) var(--grid-size) repeat;
-  mask: var(--grid-pattern) 0 0 / var(--grid-size) var(--grid-size) repeat;
 }
 
 body {
@@ -76,117 +64,87 @@ img {
   border: 0;
 }
 
-/* ----------------------------------------------------------------------------
-   Chamfered box (non-MUI elements). Same technique as `chamferBox` in theme.ts.
-   ---------------------------------------------------------------------------- */
-.chamfer {
-  --chamfer-size: var(--shape-chamfer);
-  --chamfer-border: var(--color-line);
-  --chamfer-bg: var(--color-surface);
-  position: relative;
-  isolation: isolate;
-  clip-path: polygon(0 0, calc(100% - var(--chamfer-size)) 0, 100% var(--chamfer-size), 100% 100%, var(--chamfer-size) 100%, 0 calc(100% - var(--chamfer-size)));
+.muted {
+  color: var(--color-text-muted);
 }
 
-.chamfer::before,
-.chamfer::after {
+/* ----------------------------------------------------------------------------
+   Display font
+   `.d` = Major Mono Display. Its text goes through mm() (src/theme/glyphs.ts).
+   It has a single thin weight: in light theme, small sizes get a hairline stroke
+   so they stay readable (lab option w2).
+   ---------------------------------------------------------------------------- */
+.d {
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+}
+
+.dlabel {
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--size-xs);
+  line-height: var(--leading-normal);
+}
+
+:root[data-theme="light"] :is(.dlabel, .table-rows dt, .block__title, .project-list, .entry__org, .MuiButton-root, .MuiChip-root, .rail, .strip, .sh, .tab__label, .diagram text) {
+  -webkit-text-stroke: 0.35px currentColor;
+}
+
+/* ----------------------------------------------------------------------------
+   Links: underline only (lab 5c)
+   ---------------------------------------------------------------------------- */
+.lnk {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.lnk:hover {
+  color: var(--color-accent-ink);
+}
+
+/* ----------------------------------------------------------------------------
+   Page layout: sections inside the main column (the rail is in Layout.css)
+   ---------------------------------------------------------------------------- */
+.page {
+  position: relative;
+}
+
+/* column guide: one hairline on the edge of the left column (lab u3) */
+.page::before {
   content: "";
   position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--layout-aside);
+  border-left: 1px solid var(--color-line);
   pointer-events: none;
-  transition: background-color var(--motion-fast) var(--motion-easing);
-}
-
-.chamfer::before {
-  inset: 0;
-  z-index: -2;
-  background-color: var(--chamfer-border);
-  clip-path: inherit;
-}
-
-.chamfer::after {
-  inset: var(--shape-border-width);
   z-index: -1;
-  background-color: var(--chamfer-bg);
-  --inner: calc(var(--chamfer-size) - 0.6px);
-  clip-path: polygon(0 0, calc(100% - var(--inner)) 0, 100% var(--inner), 100% 100%, var(--inner) 100%, 0 calc(100% - var(--inner)));
-}
-
-.chamfer--sm {
-  --chamfer-size: var(--shape-chamfer-sm);
-}
-
-.chamfer--interactive {
-  display: block;
-  cursor: pointer;
-  text-decoration: none;
-  color: inherit;
-}
-
-.chamfer--interactive:hover,
-.chamfer--interactive:focus-visible,
-.chamfer--active {
-  --chamfer-border: var(--color-accent);
-}
-
-.chamfer--interactive:focus-visible {
-  outline: none;
-}
-
-/* ----------------------------------------------------------------------------
-   Layout primitives
-   ---------------------------------------------------------------------------- */
-.container {
-  width: 100%;
-  max-width: calc(var(--layout-max-width) + 2 * var(--layout-gutter));
-  margin: 0 auto;
-  padding: 0 var(--layout-gutter);
 }
 
 .section {
-  padding: var(--space-section) 0;
-  scroll-margin-top: var(--layout-nav-height);
+  padding-top: var(--space-section);
+  scroll-margin-top: var(--space-lg);
 }
 
-.section--tight {
-  padding-top: calc(var(--layout-nav-height) + var(--space-xxl));
-}
-
-/* Two-part layout: narrow left column (sticky) + wide right column */
-.split {
+/* left column (aside) + content, aligned on the column guide */
+.cols {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--layout-column-gap);
+  grid-template-columns: var(--layout-aside) minmax(0, 1fr);
+}
+
+.cols > .cols__aside {
+  padding-right: var(--layout-column-gap);
+}
+
+.cols--top {
   align-items: start;
 }
 
-.split--reverse {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-}
-
-.split--even {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-}
-
-.split__sticky {
-  position: sticky;
-  top: calc(var(--layout-nav-height) + var(--space-xl));
-}
-
-@media (max-width: 900px) {
-  .split,
-  .split--reverse,
-  .split--even {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .split__sticky {
-    position: static;
-  }
-
-  /* reversed splits put the visual first on desktop, the text first on mobile */
-  .split--reverse > :last-child {
-    order: -1;
-  }
+.intro {
+  max-width: 60ch;
+  color: var(--color-text-muted);
 }
 
 .stack {
@@ -195,131 +153,242 @@ img {
   gap: var(--space-lg);
 }
 
-/* Grid of small chamfered link cards */
-.link-grid {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: var(--space-sm);
-  margin-top: var(--space-xl);
-}
-
-.link-card {
+/* ----------------------------------------------------------------------------
+   Section head: inverted number block + label + rule (lab s1)
+   ---------------------------------------------------------------------------- */
+.sh {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-xxs);
-  height: 100%;
-  padding: var(--space-md);
-}
-
-.link-card__title {
-  font-size: var(--size-sm);
-  font-weight: var(--weight-medium);
-}
-
-.link-card:hover .link-card__title {
-  color: var(--color-accent);
-}
-
-.link-card__desc {
-  font-size: var(--size-xs);
-  color: var(--color-text-muted);
-}
-
-/* Small orange label above titles, led by a short accent rule */
-.eyebrow {
-  display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
-  font-family: var(--font-mono);
-  font-size: var(--size-xs);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: var(--size-sm);
+  margin-bottom: var(--space-xl);
 }
 
-.eyebrow::before {
+.sh__n {
+  background: var(--color-text);
+  color: var(--color-bg);
+  padding: 6px 10px;
+}
+
+.sh__t {
+  padding: 0 12px;
+  font-size: inherit;
+  font-weight: var(--weight-regular);
+}
+
+.sh::after {
   content: "";
-  width: 24px;
-  height: 1px;
-  background: currentColor;
-  transform-origin: left;
+  flex: 1;
+  border-top: 1px solid var(--color-text);
 }
 
-/* the rule draws in with the header it belongs to */
-.reveal .eyebrow::before {
-  transform: scaleX(0);
-  transition: transform var(--motion-reveal) var(--motion-easing) calc(var(--reveal-delay, 0s) + 0.15s);
-}
-
-.reveal.is-visible .eyebrow::before {
-  transform: none;
-}
-
-.muted {
-  color: var(--color-text-muted);
-}
-
-/* Fade-up once on scroll (class toggled by useInViewOnce, see Components/Motion/Reveal) */
-.reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity var(--motion-reveal) var(--motion-easing) var(--reveal-delay, 0s),
-    transform var(--motion-reveal) var(--motion-easing) var(--reveal-delay, 0s);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Theme switch: short crossfade (View Transition started by ThemeSwitch) */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: var(--motion-theme);
-}
-
-/* Expand / collapse (grid-rows trick: animates to the content's natural height) */
-.collapse {
+/* ----------------------------------------------------------------------------
+   Page head (inner pages): title on the right with dimension lines (lab h4)
+   ---------------------------------------------------------------------------- */
+.page-head {
   display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--motion-base) var(--motion-easing);
+  grid-template-columns: var(--layout-aside) minmax(0, 1fr);
+  padding: var(--space-xxl) 0 var(--space-xl);
 }
 
-.collapse.is-open {
-  grid-template-rows: 1fr;
+.page-head__lead {
+  align-self: end;
+  padding-right: var(--layout-column-gap);
 }
 
-.collapse__inner {
-  min-height: 0;
-  overflow: hidden;
-  visibility: hidden;
-  transition: visibility 0s linear var(--motion-base);
+.dims {
+  justify-self: end;
+  position: relative;
+  padding: 0 0 36px 36px;
 }
 
-.collapse.is-open .collapse__inner {
-  visibility: visible;
-  transition-delay: 0s;
+.dims__title {
+  text-align: right;
+  font-size: var(--size-h1);
+  line-height: 0.9;
 }
 
-/* Highlight: static accent underline (per line when the text wraps) */
-.mark {
-  background: linear-gradient(var(--color-accent), var(--color-accent)) left bottom / 100% 1px no-repeat;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+.dims__h {
+  position: absolute;
+  left: 36px;
+  right: 0;
+  bottom: 4px;
+  height: 14px;
+  border-left: 1px solid var(--color-text-muted);
+  border-right: 1px solid var(--color-text-muted);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .reveal .eyebrow::before {
-    opacity: 1;
-    transform: none;
+.dims__h::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7px;
+  border-top: 1px solid var(--color-text-muted);
+}
+
+.dims__h span {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  background: var(--color-bg);
+  padding: 0 8px;
+  font-family: var(--font-display);
+  font-size: var(--size-xxs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.dims__v {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 36px;
+  width: 14px;
+  border-top: 1px solid var(--color-text-muted);
+  border-bottom: 1px solid var(--color-text-muted);
+}
+
+.dims__v::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 7px;
+  border-left: 1px solid var(--color-text-muted);
+}
+
+/* ----------------------------------------------------------------------------
+   Lists and boxes shared by pages
+   ---------------------------------------------------------------------------- */
+/* rows: label on the left, value on the right, hairline between */
+.rows {
+  list-style: none;
+}
+
+.rows > li,
+.rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-xs) 0;
+  border-top: 1px solid var(--color-line);
+  font-size: var(--size-sm);
+}
+
+.rows dd,
+.rows b {
+  font-weight: var(--weight-regular);
+  text-align: right;
+}
+
+/* label column + wrapped values (tools, key facts) */
+.table-rows > div {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-top: 1px solid var(--color-line-strong);
+}
+
+.table-rows > div:last-child {
+  border-bottom: 1px solid var(--color-line-strong);
+}
+
+.table-rows dt {
+  font-family: var(--font-display);
+  font-size: var(--size-xs);
+  color: var(--color-text-muted);
+  padding-top: 3px;
+}
+
+.table-rows dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xxs) var(--space-lg);
+}
+
+.box {
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-bg);
+}
+
+/* status: solid accent square + label (lab 2b) */
+.status {
+  display: inline-flex;
+  align-items: stretch;
+  font-family: var(--font-display);
+  font-size: var(--size-xxs);
+}
+
+.status::before {
+  content: "";
+  width: 12px;
+  background: var(--color-accent);
+}
+
+.status--off::before {
+  background: var(--color-line-strong);
+}
+
+.status span {
+  border: 1px solid var(--color-line-strong);
+  border-left: 0;
+  padding: 4px 10px;
+}
+
+/* inverted number block (lab 2a) */
+.nblock {
+  display: inline-block;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-family: var(--font-display);
+  padding: 2px 6px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Expand / collapse: instant (no animation on the site) */
+.collapse:not(.is-open) {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .page::before {
+    display: none;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
+  .cols,
+  .page-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cols > .cols__aside {
+    padding-right: 0;
+    margin-bottom: var(--space-lg);
+  }
+
+  .page-head {
+    padding-top: var(--space-xl);
+    gap: var(--space-xl);
+  }
+
+  .page-head__lead {
+    order: 2;
+    padding-right: 0;
+  }
+
+  .dims {
+    justify-self: stretch;
+  }
+
+  .table-rows > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
   }
 }

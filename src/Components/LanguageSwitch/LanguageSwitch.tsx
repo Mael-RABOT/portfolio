@@ -3,10 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { saveLanguage } from '../../i18n/i18n';
 import { useLanguage, withLang } from '../../i18n/locale';
+import { mm } from '../../theme/glyphs';
 import './LanguageSwitch.css';
 
 const LANGUAGES = ['en', 'fr'] as const;
 
+/** "en fr" as text, the current one underlined. */
 const LanguageSwitch: React.FC = () => {
   const { t } = useTranslation('navigation');
   const current = useLanguage();
@@ -20,18 +22,18 @@ const LanguageSwitch: React.FC = () => {
   };
 
   return (
-    <div className="language-switch" role="group" aria-label={t('languageSwitch.title')}>
+    <div className="toggle" role="group" aria-label={t('languageSwitch.title')}>
       {LANGUAGES.map((lng) => (
         <button
           key={lng}
           type="button"
-          className={`language-switch__btn ${current === lng ? 'is-active' : ''}`}
+          className={`toggle__btn ${current === lng ? 'is-active' : ''}`}
           onClick={() => choose(lng)}
           aria-pressed={current === lng}
           lang={lng}
           aria-label={t(`languageSwitch.${lng}Label`)}
         >
-          {t(`languageSwitch.${lng}`)}
+          {mm(t(`languageSwitch.${lng}`))}
         </button>
       ))}
     </div>

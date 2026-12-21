@@ -1,7 +1,7 @@
 {
   "header": {
     "eyebrow": "Contact",
-    "title": "Discutons.",
+    "title": "Contact",
     "intro": "Un poste, une collaboration autour du mentorat ou un projet de robotique : je serai ravi d'en parler. L'e-mail reste le moyen le plus rapide de me joindre."
   },
   "availability": {
@@ -13,7 +13,7 @@
   "channels": {
     "label": "Moyens de contact",
     "email": {
-      "label": "E-mail · recommandé",
+      "label": "E-mail, recommandé",
       "send": "Écrire un e-mail",
       "copy": "Copier",
       "copied": "Copié",
@@ -27,5 +27,8 @@
       "label": "GitHub",
       "action": "Voir le code"
     }
+  },
+  "sections": {
+    "channels": "Canaux"
   }
 }

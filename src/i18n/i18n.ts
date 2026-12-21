@@ -25,7 +25,7 @@ export const saveLanguage = (lng: string) => {
   try {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, lng);
   } catch {
-    // storage blocked (private mode…): the URL still carries the language
+    // storage blocked (private mode, for example): the URL still carries the language
   }
 };
 
@@ -80,4 +80,4 @@ if (typeof document !== 'undefined') {
   });
 }
 
-export default i18n;
+export default i18n;

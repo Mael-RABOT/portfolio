@@ -47,7 +47,6 @@
   padding: var(--space-xs) var(--space-md);
   background: var(--color-accent);
   color: var(--color-on-accent);
-  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
 }
 
 .cv-toolbar .cv-toolbar__download:hover {
@@ -96,14 +95,14 @@
   gap: 8mm;
   padding-bottom: 4mm;
   margin-bottom: 5mm;
-  border-bottom: 1.5pt solid var(--cv-accent);
+  border-bottom: 0.75pt solid var(--cv-ink);
 }
 
 .cv-header__name {
   display: flex;
   align-items: center;
   gap: 3mm;
-  font-family: var(--font-mono);
+  font-family: var(--font-cv-mono);
   font-size: 22pt;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -114,7 +113,6 @@
   width: 4.2mm;
   height: 4.2mm;
   background: var(--cv-accent);
-  clip-path: polygon(0 0, calc(100% - 1.4mm) 0, 100% 1.4mm, 100% 100%, 1.4mm 100%, 0 calc(100% - 1.4mm));
 }
 
 .cv-header__headline {
@@ -162,12 +160,20 @@
   align-items: center;
   gap: 2mm;
   margin-bottom: 2.2mm;
-  font-family: var(--font-mono);
+  font-family: var(--font-cv-mono);
   font-size: 8pt;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--cv-accent);
+  color: var(--cv-ink);
+}
+
+/* small accent square before each head (the site's status chip) */
+.cv-section__title::before {
+  content: "";
+  width: 1.6mm;
+  height: 1.6mm;
+  background: var(--cv-accent);
 }
 
 .cv-section__title::after {
@@ -200,12 +206,11 @@
 
 .cv-entry__org {
   font-weight: 500;
-  color: var(--cv-accent);
 }
 
 .cv-entry__meta {
   margin-top: 0.3mm;
-  font-family: var(--font-mono);
+  font-family: var(--font-cv-mono);
   font-size: 7.4pt;
   color: var(--cv-ink-muted);
 }
@@ -312,11 +317,17 @@
   }
 }
 
-/* On screen, mark where the second page starts */
+/* On screen, show two separate A4 sheets, like the PDF */
 @media screen {
+  .cv-page1 {
+    min-height: calc(var(--cv-page-height) - 2 * var(--cv-page-margin));
+  }
+
   .cv-continuation {
-    margin: var(--cv-page-margin) calc(-1 * var(--cv-page-margin)) 0;
-    padding: var(--cv-page-margin) var(--cv-page-margin) 0;
-    border-top: 1px dashed var(--cv-rule);
+    min-height: var(--cv-page-height);
+    margin: var(--cv-page-margin) calc(-1 * var(--cv-page-margin)) calc(-1 * var(--cv-page-margin));
+    padding: var(--cv-page-margin);
+    border-top: var(--space-lg) solid var(--color-bg);
+    background: var(--cv-paper);
   }
 }

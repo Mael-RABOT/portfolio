@@ -3,23 +3,24 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="/chamfer.png" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- Defaults for crawlers that don't run JS; src/Components/Seo updates them per route -->
-  <title>Maël Rabot · Software engineer in Paris</title>
+  <title>Maël Rabot | Software engineer in Paris</title>
   <meta name="description" content="Maël Rabot (Mael Rabot), software engineer in Paris. Pedagogical mentor at Epitech and co-founder of Lucy-Robotics, building Lucy, an open-source framework that makes robots simpler to use." />
   <meta name="author" content="Maël Rabot" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://maelrabot.com/" />
-  <meta name="theme-color" content="#0E0E0F" />
+  <meta name="theme-color" content="#0A0A0A" />
   <!-- The site has its own dark/light themes: Dark Reader's rewrite of the inline
        SVG colours (Lucy diagram) turns them white, so opt out. -->
   <meta name="darkreader-lock" />
 
   <meta property="og:type" content="profile" />
   <meta property="og:site_name" content="Maël Rabot" />
-  <meta property="og:title" content="Maël Rabot · Software engineer in Paris" />
+  <meta property="og:title" content="Maël Rabot | Software engineer in Paris" />
   <meta property="og:description" content="Maël Rabot (Mael Rabot), software engineer in Paris. Pedagogical mentor at Epitech and co-founder of Lucy-Robotics, building Lucy, an open-source framework that makes robots simpler to use." />
   <meta property="og:url" content="https://maelrabot.com/" />
   <meta property="og:image" content="https://maelrabot.com/og-image.png" />
@@ -31,7 +32,7 @@
   <meta property="profile:first_name" content="Maël" />
   <meta property="profile:last_name" content="Rabot" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Maël Rabot · Software engineer in Paris" />
+  <meta name="twitter:title" content="Maël Rabot | Software engineer in Paris" />
   <meta name="twitter:description" content="Maël Rabot (Mael Rabot), software engineer in Paris. Pedagogical mentor at Epitech and co-founder of Lucy-Robotics, building Lucy, an open-source framework that makes robots simpler to use." />
   <meta name="twitter:image" content="https://maelrabot.com/og-image.png" />
 
@@ -87,7 +88,7 @@
       document.documentElement.classList.add('js');
       var mode = 'dark';
       try { if (localStorage.getItem('theme') === 'light') mode = 'light'; } catch (e) {}
-      var bg = mode === 'light' ? '#F7F1E5' : '#0E0E0F';
+      var bg = mode === 'light' ? '#F1F1EE' : '#0A0A0A';
       document.documentElement.dataset.theme = mode;
       document.documentElement.style.backgroundColor = bg;
       document.querySelector('meta[name="theme-color"]').setAttribute('content', bg);

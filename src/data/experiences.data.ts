@@ -11,18 +11,18 @@ export const LOCAL_EXPERIENCES: Translatable<Experience>[] = [
     website: 'https://international.epitech.eu/',
     location: 'Paris, France (on-site)',
     contractType: 'Fixed-term contract',
-    duration: '2026 – Present',
-    description: 'I mentor international exchange students and Master of Science (MSc 1 & 2) students throughout their projects: I review their code, run project defenses and follow each student individually, and I also take part in coordinating the program behind the scenes.',
+    duration: '2026 / present',
+    description: 'I mentor international exchange students and Master of Science (MSc 1 & 2) students throughout their projects: I review their code, run project defenses and follow each student individually, and I also take part in coordinating the program behind the scenes. Most of my work is asking the right question at the right time.',
     highlights: [
       'Mentoring 150+ exchange students from 25 countries, alongside MSc 1 & 2 students, in an English-speaking environment',
       'Technical code reviews and project defenses in C, C++, Python, TypeScript/Vue.js, Elixir and DevOps',
       'Socratic mentoring: guiding students toward autonomous problem solving and debugging rather than handing over solutions',
       'Evaluating software architecture, code quality, testing and design patterns',
       'Individual follow-up: project organisation, work habits and well-being',
-      'Behind the scenes: preparing activity schedules and coordinating with other teams (Erasmus managers, French teachers, administration…)',
+      'Behind the scenes: preparing activity schedules and coordinating with other teams (Erasmus managers, French teachers, administration, etc.)',
     ],
     facts: {
-      Students: 'International exchange · MSc 1 & 2',
+      Students: 'International exchange, MSc 1 & 2',
       Approach: 'Project-based learning, Socratic mentoring',
       'Technical scope': 'C, C++, Python, TypeScript, Vue.js, Elixir, DevOps',
     },
@@ -31,18 +31,18 @@ export const LOCAL_EXPERIENCES: Translatable<Experience>[] = [
       position: 'Mentor pédagogique',
       location: 'Paris, France (sur site)',
       contractType: 'CDD',
-      duration: '2026 – Aujourd\'hui',
-      description: 'J\'accompagne des étudiants internationaux en échange et des étudiants en Master of Science (MSc 1 & 2) tout au long de leurs projets : je relis leur code, fais passer les soutenances et suis chaque étudiant individuellement, tout en participant à la coordination du programme en coulisses.',
+      duration: '2026 / aujourd\'hui',
+      description: 'J\'accompagne des étudiants internationaux en échange et des étudiants en Master of Science (MSc 1 & 2) tout au long de leurs projets : je relis leur code, fais passer les soutenances et suis chaque étudiant individuellement, tout en participant à la coordination du programme en coulisses. L\'essentiel de mon travail consiste à poser la bonne question au bon moment.',
       highlights: [
         'Accompagnement de 150+ étudiants en échange venus de 25 pays, ainsi que d\'étudiants en MSc 1 & 2, dans un environnement anglophone',
         'Revues de code et soutenances en C, C++, Python, TypeScript/Vue.js, Elixir et DevOps',
         'Mentorat socratique : guider les étudiants vers l\'autonomie et le debug plutôt que leur donner la solution',
         'Évaluation de l\'architecture, de la qualité du code, des tests et des design patterns',
         'Suivi individuel : organisation des projets, méthodes de travail et bien-être',
-        'En coulisses : préparation des plannings d\'activités et coordination avec les autres services (responsables Erasmus, professeurs de français, administration…)',
+        'En coulisses : préparation des plannings d\'activités et coordination avec les autres services (responsables Erasmus, professeurs de français, administration, etc.)',
       ],
       facts: {
-        Étudiants: 'Échange international · MSc 1 & 2',
+        Étudiants: 'Échange international, MSc 1 & 2',
         Approche: 'Pédagogie par projets, mentorat socratique',
         'Périmètre technique': 'C, C++, Python, TypeScript, Vue.js, Elixir, DevOps',
       },
@@ -56,7 +56,7 @@ export const LOCAL_EXPERIENCES: Translatable<Experience>[] = [
     website: 'https://lucy-robotics.com/',
     location: 'Lyon, France',
     contractType: 'Non-profit association',
-    duration: 'October 2024 – Present',
+    duration: '10.2024 / present',
     description: 'Co-founded Lucy-Robotics, the association behind Lucy, an open-source robotics framework that makes robots simpler to use: one platform, any robot. I lead the product roadmap and the engineering teams, and contribute to the ROS 2 architecture.',
     highlights: [
       'ROS 2 framework architecture and development',
@@ -69,7 +69,7 @@ export const LOCAL_EXPERIENCES: Translatable<Experience>[] = [
     fr: {
       position: 'Co-fondateur & Product Manager',
       contractType: 'Association loi 1901',
-      duration: 'Octobre 2024 – Aujourd\'hui',
+      duration: '10.2024 / aujourd\'hui',
       description: 'Co-fondateur de Lucy-Robotics, l\'association qui développe Lucy, un framework robotique open source qui simplifie l\'utilisation des robots : une plateforme, n\'importe quel robot. Je pilote la feuille de route produit et les équipes techniques, et je contribue à l\'architecture ROS 2.',
       highlights: [
         'Architecture et développement du framework ROS 2',
@@ -88,7 +88,7 @@ export const LOCAL_EXPERIENCES: Translatable<Experience>[] = [
     website: 'https://audiowizard.fr/',
     location: 'Lyon / Remote',
     contractType: 'Contract',
-    duration: 'July 2023 – August 2025',
+    duration: '07.2023 / 08.2025',
     description: 'Developed and maintained SaaS solutions for hearing care professionals and their clinical workflows.',
     highlights: [
       'Full-stack application development and maintenance',
@@ -101,7 +101,7 @@ export const LOCAL_EXPERIENCES: Translatable<Experience>[] = [
       position: 'Développeur Full Stack',
       location: 'Lyon / Télétravail',
       contractType: 'Contrat',
-      duration: 'Juillet 2023 – Août 2025',
+      duration: '07.2023 / 08.2025',
       description: 'Développement et maintenance de solutions SaaS pour les audioprothésistes et leurs parcours de soin.',
       highlights: [
         'Développement et maintenance d\'applications full-stack',
@@ -118,7 +118,7 @@ export const LOCAL_EXPERIENCES: Translatable<Experience>[] = [
     website: 'https://poc-innovation.fr/',
     location: 'Lyon, France',
     contractType: 'Association',
-    duration: 'January 2023 – August 2023',
+    duration: '01.2023 / 08.2023',
     description: 'Student research association exploring emerging technologies such as artificial intelligence, generative algorithms and distributed systems.',
     highlights: [
       'Researched and prototyped deep learning models turning images into musical scores',
@@ -128,7 +128,7 @@ export const LOCAL_EXPERIENCES: Translatable<Experience>[] = [
     technologies: ['Python', 'PyTorch', 'Computer Vision', 'Deep Learning'],
     fr: {
       position: 'Développeur Recherche & Développement',
-      duration: 'Janvier 2023 – Août 2023',
+      duration: '01.2023 / 08.2023',
       description: 'Association étudiante de recherche explorant les technologies émergentes : intelligence artificielle, algorithmes génératifs et systèmes distribués.',
       highlights: [
         'Recherche et prototypage de modèles de deep learning transformant des images en partitions musicales',
@@ -145,7 +145,7 @@ export const LOCAL_EXPERIENCES: Translatable<Experience>[] = [
     website: 'https://www.epitech.eu/inscription-atelier-programmation-informatique/',
     location: 'Lyon, France',
     contractType: 'Association',
-    duration: 'February 2023 – February 2025',
+    duration: '02.2023 / 02.2025',
     description: 'Led hands-on coding workshops introducing high-school students to software development and hackathons.',
     highlights: [
       'Organised and hosted coding workshops in Python, C and web development',
@@ -155,7 +155,7 @@ export const LOCAL_EXPERIENCES: Translatable<Experience>[] = [
     technologies: ['Python', 'C', 'Mentoring', 'Workshop design'],
     fr: {
       position: 'Animateur d\'ateliers & mentor',
-      duration: 'Février 2023 – Février 2025',
+      duration: '02.2023 / 02.2025',
       description: 'Animation d\'ateliers de programmation pour faire découvrir le développement logiciel et les hackathons aux lycéens.',
       highlights: [
         'Organisation et animation d\'ateliers en Python, C et développement web',
@@ -172,7 +172,7 @@ export const LOCAL_EXPERIENCES: Translatable<Experience>[] = [
     website: 'https://fermun.org/en/',
     location: 'Ferney-Voltaire / Geneva (UN)',
     contractType: 'Association',
-    duration: 'September 2019 – June 2021',
+    duration: '09.2019 / 06.2021',
     description: 'Represented delegations in FerMUN debates held at the ITU and the UN in Geneva, on international technology and sustainability policy.',
     highlights: [
       'Public speaking and diplomatic negotiation in English and French',
@@ -183,7 +183,7 @@ export const LOCAL_EXPERIENCES: Translatable<Experience>[] = [
       position: 'Délégué',
       company: 'Modèle des Nations Unies (FerMUN)',
       location: 'Ferney-Voltaire / Genève (ONU)',
-      duration: 'Septembre 2019 – Juin 2021',
+      duration: '09.2019 / 06.2021',
       description: 'Représentation de délégations lors des débats du FerMUN à l\'UIT et à l\'ONU à Genève, sur les politiques internationales du numérique et du développement durable.',
       highlights: [
         'Prise de parole en public et négociation diplomatique en anglais et en français',

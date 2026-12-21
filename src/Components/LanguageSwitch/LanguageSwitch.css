@@ -1,29 +1,25 @@
-.language-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  font-size: var(--size-xs);
+/* Text toggles ("en fr", "dark light"): shared by LanguageSwitch and ThemeSwitch */
+.toggle {
+  display: flex;
+  gap: 10px;
 }
 
-.language-switch__btn {
+.toggle__btn {
   background: none;
   border: none;
+  padding: 2px 0;
   font: inherit;
-  letter-spacing: var(--tracking-wide);
-  color: var(--color-text-subtle);
-  padding: var(--space-xxs) var(--space-xs);
+  color: var(--color-text-muted);
   cursor: pointer;
-  transition: color var(--motion-fast) var(--motion-easing);
 }
 
-.language-switch__btn:hover {
+.toggle__btn:hover {
   color: var(--color-text);
 }
 
-.language-switch__btn.is-active {
-  color: var(--color-accent);
-}
-
-.language-switch__btn + .language-switch__btn {
-  border-left: 1px solid var(--color-line);
+.toggle__btn.is-active {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }

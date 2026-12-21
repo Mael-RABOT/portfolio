@@ -2,7 +2,8 @@
  * Starts headless Chrome for the build scripts (generate-cv.mjs, prerender.mjs).
  *
  * Tries, in order: PUPPETEER_EXECUTABLE_PATH or Puppeteer's bundled Chrome, then any system
- * Chromium / Chrome found at the usual Linux paths (the bundled one does not run on ARM servers).
+ * Chromium / Chrome / Edge found at the usual Linux, Windows and macOS paths (the bundled one does not
+ * run on ARM servers, and may be missing if Puppeteer's download was skipped).
  * When a Chrome only fails because its sandbox is unavailable (Ubuntu 23.10+ restricts the user
  * namespaces it needs), it is started again without it: it only ever opens this site, locally.
  */
@@ -15,6 +16,12 @@ const SYSTEM_CHROMES = [
   '/snap/bin/chromium',
   '/usr/bin/google-chrome-stable',
   '/usr/bin/google-chrome',
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+  `${process.env.LOCALAPPDATA}/Google/Chrome/Application/chrome.exe`,
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Chromium.app/Contents/MacOS/Chromium',
 ];
 
 const isSandboxError = (error) => /sandbox/i.test(String(error?.message || error));

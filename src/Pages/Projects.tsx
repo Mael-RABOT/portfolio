@@ -1,13 +1,13 @@
 import React, { useRef } from "react";
 import { Link as RouterLink, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Box, Button, Card, CardContent, Chip, Link, Typography } from "@mui/material";
+import { Button, Chip, Link } from "@mui/material";
 import type { Project } from "../data/types";
-import { Reveal } from "../Components/Motion/Reveal";
 import { Carousel } from "../Components/Carousel/Carousel";
-import { SectionHeader, SplitSection } from "../Components/Section/Section";
+import { Cols, PageHead, Section } from "../Components/Section/Section";
 import { LUCY_LINKS } from "../data/contact.data";
 import { useLocalePath } from "../i18n/locale";
+import { mm } from "../theme/glyphs";
 import "./Pages.css";
 
 const isUrl = (text?: string): text is string => {
@@ -23,10 +23,10 @@ const isUrl = (text?: string): text is string => {
 const statusKey = (project: Project) => project.status?.toLowerCase() || 'active';
 
 const Block: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
-    <Box sx={{ mt: 4 }}>
-        <Typography variant="overline" component="h3" sx={{ mb: 1.5 }}>{title}</Typography>
+    <div className="block">
+        <h3 className="block__title dlabel">{mm(title)}</h3>
         {children}
-    </Box>
+    </div>
 );
 
 const ProjectDetails: React.FC<{ project: Project }> = ({ project }) => {
@@ -35,212 +35,192 @@ const ProjectDetails: React.FC<{ project: Project }> = ({ project }) => {
     const highlights = project.highlights;
 
     return (
-        <Card component="article" aria-labelledby="project-title">
-            <CardContent sx={{ p: { xs: 3, md: 5 } }}>
-                <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 2 }}>
-                    <Chip label={t(`status.${statusKey(project)}` as never)} color="primary" size="small" />
-                    {project.type && <Chip label={project.type} variant="outlined" size="small" />}
-                </Box>
-                <Typography id="project-title" variant="h2" component="h2">
-                    {project.name}
-                </Typography>
-                {project.stack && (
-                    <Typography className="muted" sx={{ mt: 1, fontSize: 'var(--size-sm)' }}>{project.stack}</Typography>
-                )}
+        <article className="box details" aria-labelledby="project-title">
+            <p className={`status ${statusKey(project) === 'active' ? '' : 'status--off'}`}>
+                <span>{mm(t(`status.${statusKey(project)}` as never))}</span>
+            </p>
+            <h2 id="project-title" className="details__title d">{mm(project.name)}</h2>
+            {project.type && <p className="dlabel muted">{mm(project.type)}</p>}
+            {project.stack && <p className="details__stack muted">{project.stack}</p>}
 
-                {(isUrl(repoUrl) || isUrl(project.demo)) && (
-                    <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap', mt: 3 }}>
-                        {isUrl(repoUrl) && (
-                            <Button variant="contained" href={repoUrl} target="_blank" rel="noopener noreferrer">
-                                {t('details.repository')} ↗
-                            </Button>
-                        )}
-                        {isUrl(project.demo) && (
-                            <Button variant="outlined" href={project.demo} target="_blank" rel="noopener noreferrer">
-                                {t('details.demo')} ↗
-                            </Button>
-                        )}
-                    </Box>
-                )}
+            {(isUrl(repoUrl) || isUrl(project.demo)) && (
+                <div className="actions" style={{ marginTop: 'var(--space-lg)' }}>
+                    {isUrl(repoUrl) && (
+                        <Button variant="contained" href={repoUrl} target="_blank" rel="noopener noreferrer">
+                            {mm(t('details.repository'))}
+                        </Button>
+                    )}
+                    {isUrl(project.demo) && (
+                        <Button variant="outlined" href={project.demo} target="_blank" rel="noopener noreferrer">
+                            {mm(t('details.demo'))}
+                        </Button>
+                    )}
+                </div>
+            )}
 
-                {project.images && project.images.length > 0 && (
-                    <Carousel
-                        items={project.images}
-                        label={t('details.images', { name: project.name })}
-                        altFor={(index) => t('details.screenshot', { index, name: project.name })}
-                    />
-                )}
+            {project.images && project.images.length > 0 && (
+                <Carousel
+                    items={project.images}
+                    label={t('details.images', { name: project.name })}
+                    altFor={(index) => t('details.screenshot', { index, name: project.name })}
+                />
+            )}
 
-                {project.description && (
-                    <Block title={t('details.overview')}>
-                        <Typography sx={{ whiteSpace: 'pre-line' }}>{project.description}</Typography>
-                    </Block>
-                )}
+            {project.description && (
+                <Block title={t('details.overview')}>
+                    <p style={{ whiteSpace: 'pre-line' }}>{project.description}</p>
+                </Block>
+            )}
 
-                {highlights && highlights.length > 0 && (
-                    <Block title={t('details.highlights')}>
-                        <ul className="dash-list">
-                            {highlights.map((item, i) => <li key={i}>{item}</li>)}
-                        </ul>
-                    </Block>
-                )}
+            {highlights && highlights.length > 0 && (
+                <Block title={t('details.highlights')}>
+                    <ul className="points">
+                        {highlights.map((item, i) => <li key={i}>{item}</li>)}
+                    </ul>
+                </Block>
+            )}
 
-                {project.facts && Object.keys(project.facts).length > 0 && (
-                    <Block title={t('details.info')}>
-                        <dl className="kv-grid">
-                            {Object.entries(project.facts).map(([key, value]) => (
-                                <div key={key}>
-                                    <dt>{key}</dt>
-                                    <dd>{value}</dd>
-                                </div>
-                            ))}
-                        </dl>
-                    </Block>
-                )}
+            {project.facts && Object.keys(project.facts).length > 0 && (
+                <Block title={t('details.info')}>
+                    <dl className="table-rows">
+                        {Object.entries(project.facts).map(([key, value]) => (
+                            <div key={key}>
+                                <dt>{mm(key)}</dt>
+                                <dd>{value}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </Block>
+            )}
 
-                {project.links && project.links.length > 0 && (
-                    <Block title={t('details.links')}>
-                        <ul className="dash-list">
-                            {project.links.map((link) => (
-                                <li key={link.url}>
-                                    <Link href={link.url} target="_blank" rel="noopener noreferrer">
-                                        {link.label} ↗
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </Block>
-                )}
+            {project.links && project.links.length > 0 && (
+                <Block title={t('details.links')}>
+                    <ul className="link-rows">
+                        {project.links.map((link) => (
+                            <li key={link.url}>
+                                <Link href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</Link>
+                            </li>
+                        ))}
+                    </ul>
+                </Block>
+            )}
 
-                {project.technologies && project.technologies.length > 0 && (
-                    <Block title={t('details.stack')}>
-                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }} role="list">
-                            {project.technologies.map((tech) => (
-                                <Chip role="listitem" key={tech} label={tech} variant="outlined" />
-                            ))}
-                        </Box>
-                    </Block>
-                )}
-            </CardContent>
-        </Card>
+            {project.technologies && project.technologies.length > 0 && (
+                <Block title={t('details.stack')}>
+                    <div className="tags" role="list">
+                        {project.technologies.map((tech) => (
+                            <Chip role="listitem" key={tech} label={mm(tech)} variant="outlined" />
+                        ))}
+                    </div>
+                </Block>
+            )}
+        </article>
     );
 };
 
 const Organizations: React.FC = () => {
     const { t } = useTranslation('projects');
+    const stats = t('organizations.stats', { returnObjects: true }) as string[];
 
     return (
-        <SplitSection
-            label={t('organizations.eyebrow')}
-            aside={
-                <SectionHeader
-                    eyebrow={t('organizations.eyebrow')}
-                    title={t('organizations.title')}
-                    intro={t('organizations.intro')}
-                >
-                    <Typography variant="caption" component="p" sx={{ mt: 3 }}>{t('organizations.stats')}</Typography>
-                </SectionHeader>
-            }
-        >
-            <Reveal className="stack">
-                <Card>
-                    <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                        <Typography variant="h3">{t('organizations.lucyRobotics.title')}</Typography>
-                        <Typography sx={{ mt: 2 }}>{t('organizations.lucyRobotics.p1')}</Typography>
-                        <Typography className="muted" sx={{ mt: 1.5 }}>{t('organizations.lucyRobotics.p2')}</Typography>
+        <Section id="teams" num="03" title={t('organizations.title')}>
+            <Cols
+                aside={
+                    <>
+                        <p className="muted">{t('organizations.intro')}</p>
+                        <ul className="rows" style={{ marginTop: 'var(--space-lg)' }}>
+                            {Array.isArray(stats) && stats.map((s) => <li key={s}>{s}</li>)}
+                        </ul>
+                    </>
+                }
+            >
+                <div className="stack">
+                    <article className="box card">
+                        <h3 className="card__title d">{mm(t('organizations.lucyRobotics.title'))}</h3>
+                        <p>{t('organizations.lucyRobotics.p1')}</p>
+                        <p className="muted" style={{ marginTop: 'var(--space-sm)' }}>{t('organizations.lucyRobotics.p2')}</p>
 
                         <Block title={t('organizations.lucyRobotics.pillars')}>
-                            <ul className="dash-list">
+                            <ul className="link-rows">
                                 <li>
                                     <Link href="https://github.com/Lucy-Robotics/lucy_ws" target="_blank" rel="noopener noreferrer">
-                                        {t('organizations.lucyRobotics.lucy')} ↗
+                                        {t('organizations.lucyRobotics.lucy')}
                                     </Link>
-                                    <Typography className="muted" sx={{ fontSize: 'var(--size-sm)' }}>{t('organizations.lucyRobotics.lucyDesc')}</Typography>
+                                    <p className="muted">{t('organizations.lucyRobotics.lucyDesc')}</p>
                                 </li>
                                 <li>
                                     <Link href="https://github.com/Lucy-Robotics/HuRI" target="_blank" rel="noopener noreferrer">
-                                        {t('organizations.lucyRobotics.huri')} ↗
+                                        {t('organizations.lucyRobotics.huri')}
                                     </Link>
-                                    <Typography className="muted" sx={{ fontSize: 'var(--size-sm)' }}>{t('organizations.lucyRobotics.huriDesc')}</Typography>
+                                    <p className="muted">{t('organizations.lucyRobotics.huriDesc')}</p>
                                 </li>
                             </ul>
                         </Block>
 
-                        <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap', mt: 4 }}>
+                        <div className="actions" style={{ marginTop: 'var(--space-lg)' }}>
                             <Button variant="contained" href={LUCY_LINKS.site} target="_blank" rel="noopener noreferrer">
-                                {t('organizations.lucyRobotics.website')} ↗
+                                {mm(t('organizations.lucyRobotics.website'))}
                             </Button>
                             <Button variant="outlined" href={LUCY_LINKS.github} target="_blank" rel="noopener noreferrer">
-                                {t('organizations.lucyRobotics.github')} ↗
+                                {mm(t('organizations.lucyRobotics.github'))}
                             </Button>
                             <Button variant="outlined" href={LUCY_LINKS.discord} target="_blank" rel="noopener noreferrer">
-                                {t('organizations.lucyRobotics.discord')} ↗
+                                {mm(t('organizations.lucyRobotics.discord'))}
                             </Button>
-                        </Box>
-                    </CardContent>
-                </Card>
+                        </div>
+                    </article>
 
-                <Card>
-                    <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                        <Typography variant="h4" component="h3">{t('organizations.asm.title')}</Typography>
-                        <Typography className="muted" sx={{ mt: 1.5 }}>{t('organizations.asm.description')}</Typography>
+                    <article className="box card">
+                        <h3 className="card__title d">{mm(t('organizations.asm.title'))}</h3>
+                        <p className="muted">{t('organizations.asm.description')}</p>
                         <Link href="https://github.com/ASM-Studios/" target="_blank" rel="noopener noreferrer" sx={{ display: 'inline-block', mt: 2 }}>
-                            {t('organizations.asm.link')} ↗
+                            {t('organizations.asm.link')}
                         </Link>
-                    </CardContent>
-                </Card>
+                    </article>
 
-                <Card>
-                    <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                        <Typography variant="h4" component="h3">{t('organizations.personal.title')}</Typography>
-                        <Typography className="muted" sx={{ mt: 1.5 }}>{t('organizations.personal.description')}</Typography>
-                    </CardContent>
-                </Card>
-            </Reveal>
-        </SplitSection>
+                    <article className="box card">
+                        <h3 className="card__title d">{mm(t('organizations.personal.title'))}</h3>
+                        <p className="muted">{t('organizations.personal.description')}</p>
+                    </article>
+                </div>
+            </Cols>
+        </Section>
     );
 };
 
-/** Smaller and school projects: one line each, straight to the source */
+/** Smaller and school projects: one row each, straight to the source */
 const Archive: React.FC<{ projects: Project[] }> = ({ projects }) => {
     const { t } = useTranslation('projects');
     if (projects.length === 0) return null;
 
     return (
-        <section className="section section--tight" aria-labelledby="archive-title">
-            <div className="container">
-                <SectionHeader
-                    eyebrow={t('archive.eyebrow')}
-                    title={<span id="archive-title">{t('archive.title')}</span>}
-                    intro={t('archive.intro')}
-                />
-                <Reveal>
-                    <ul className="archive-list">
-                        {projects.map((project) => {
-                            const url = isUrl(project.repository) ? project.repository : isUrl(project.demo) ? project.demo : undefined;
-                            return (
-                                <li key={project.id} className="archive-list__item">
-                                    <span className="archive-list__name">{project.name}</span>
-                                    <span className="archive-list__desc">{project.description}</span>
-                                    <span className="archive-list__stack">{project.stack}</span>
-                                    {url && (
-                                        <Link
-                                            href={url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="archive-list__link"
-                                            aria-label={t('archive.sourceLabel', { name: project.name })}
-                                        >
-                                            {t('archive.source')} ↗
-                                        </Link>
-                                    )}
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </Reveal>
-            </div>
-        </section>
+        <Section id="archive" num="02" title={t('archive.title')}>
+            <Cols aside={<p className="muted">{t('archive.intro')}</p>}>
+                <ul className="archive-list">
+                    {projects.map((project) => {
+                        const url = isUrl(project.repository) ? project.repository : isUrl(project.demo) ? project.demo : undefined;
+                        return (
+                            <li key={project.id} className="archive-list__item">
+                                <span className="archive-list__name d">{mm(project.name)}</span>
+                                <span className="archive-list__desc">{project.description}</span>
+                                <span className="archive-list__stack">{project.stack}</span>
+                                {url && (
+                                    <Link
+                                        href={url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="archive-list__link"
+                                        aria-label={t('archive.sourceLabel', { name: project.name })}
+                                    >
+                                        {t('archive.source')}
+                                    </Link>
+                                )}
+                            </li>
+                        );
+                    })}
+                </ul>
+            </Cols>
+        </Section>
     );
 };
 
@@ -256,58 +236,51 @@ const Projects: React.FC<{ projects: Project[] }> = ({ projects }) => {
 
     // The link itself updates the URL (replace: switching projects doesn't pile up history entries)
     const select = () => {
-        // Desktop: back to the top of the page. Mobile: the details sit below the list, so jump to them.
+        // Desktop: back to the top of the list. Mobile: the details sit below the list, so jump to them.
         if (window.matchMedia('(max-width: 900px)').matches) {
-            detailsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            detailsRef.current?.scrollIntoView({ block: 'start' });
         } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('featured')?.scrollIntoView({ block: 'start' });
         }
     };
 
     return (
         <>
-            <section className="section section--tight" aria-labelledby="projects-title">
-                <div className="container">
-                    <SectionHeader
-                        level="h1"
-                        eyebrow={t('header.eyebrow')}
-                        title={<span id="projects-title">{t('header.title')}</span>}
-                        intro={t('header.intro')}
-                    />
-                </div>
+            <PageHead title={t('header.title')} label={t('list.count', { count: projects.length })} />
 
-                <div className="container split" style={{ marginTop: 'var(--space-xxl)' }}>
-                    <nav className="split__sticky" aria-label={t('list.label')}>
-                        <Typography variant="caption" component="p" sx={{ mb: 1.5 }}>
-                            {t('list.count', { count: featured.length })}
-                        </Typography>
-                        <ul className="project-list">
-                            {featured.map((project) => {
-                                const active = project.id === selected?.id;
-                                return (
-                                    <li key={project.id}>
-                                        <RouterLink
-                                            to={lp(`/projects/${project.id}`)}
-                                            replace
-                                            className={`project-list__item ${active ? 'is-active' : ''}`}
-                                            aria-current={active ? 'page' : undefined}
-                                            onClick={select}
-                                        >
-                                            <span className={`status-dot status-dot--${statusKey(project)}`} aria-hidden="true" />
-                                            <span className="project-list__name">{project.name}</span>
-                                            <span className="project-list__type">{project.type}</span>
-                                        </RouterLink>
-                                    </li>
-                                );
-                            })}
-                        </ul>
-                    </nav>
-
+            <Section id="featured" num="01" title={t('sections.featured')}>
+                <Cols
+                    className="cols--top"
+                    aside={
+                        <nav className="sticky" aria-label={t('list.label')}>
+                            <ol className="project-list">
+                                {featured.map((project, i) => {
+                                    const active = project.id === selected?.id;
+                                    return (
+                                        <li key={project.id}>
+                                            <RouterLink
+                                                to={lp(`/projects/${project.id}`)}
+                                                replace
+                                                className={`project-list__item ${active ? 'is-active' : ''}`}
+                                                aria-current={active ? 'page' : undefined}
+                                                onClick={select}
+                                            >
+                                                <span className="project-list__n">{String(i + 1).padStart(2, '0')}</span>
+                                                <span className="project-list__name">{mm(project.name)}</span>
+                                                <span className="project-list__type">{project.type}</span>
+                                            </RouterLink>
+                                        </li>
+                                    );
+                                })}
+                            </ol>
+                        </nav>
+                    }
+                >
                     <div ref={detailsRef} style={{ scrollMarginTop: 'calc(var(--layout-nav-height) + 16px)' }}>
                         {selected && <ProjectDetails project={selected} />}
                     </div>
-                </div>
-            </section>
+                </Cols>
+            </Section>
 
             <Archive projects={archived} />
             <Organizations />

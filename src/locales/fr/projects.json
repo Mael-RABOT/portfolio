@@ -1,8 +1,7 @@
 {
   "header": {
     "eyebrow": "Projets",
-    "title": "Ce que j'ai construit",
-    "intro": "Une sélection de projets scolaires, personnels et open source, des moteurs de jeu et plateformes web jusqu'à la robotique."
+    "title": "Projets"
   },
   "list": {
     "label": "Liste des projets",
@@ -35,12 +34,16 @@
   },
   "organizations": {
     "eyebrow": "Organisations",
-    "title": "Les équipes avec qui je construis",
+    "title": "Équipes",
     "intro": "L'essentiel de mon travail se fait en équipe : une association de robotique open source, un studio étudiant et mes projets personnels.",
-    "stats": "3 organisations GitHub · 30+ dépôts · 50+ contributeurs",
+    "stats": [
+      "3 organisations GitHub",
+      "30+ dépôts",
+      "50+ contributeurs"
+    ],
     "asm": {
       "title": "ASM Studios",
-      "description": "Projets de groupe menés avec une équipe de développeurs passionnés : moteurs de jeu, outils d'automatisation et applications web.",
+      "description": "Notre studio étudiant : moteurs de jeu, outils d'automatisation et applications web.",
       "link": "ASM Studios sur GitHub"
     },
     "personal": {
@@ -52,13 +55,16 @@
       "p1": "L'association qui développe Lucy, un framework robotique open source qui simplifie l'utilisation des robots. Une plateforme, n'importe quel robot : un seul cœur ROS 2 entre les robots et les interfaces qui les pilotent.",
       "p2": "Lucy prend aujourd'hui en charge InMoov (l'humanoïde open source de Gaël Langevin) et le bras SO-101, et de nouveaux robots et interfaces arrivent à mesure que la communauté grandit. Le logiciel est sous licence GPL-3.0 ; les contributions matérielles suivent la licence CC BY-NC d'InMoov.",
       "pillars": "Projets",
-      "lucy": "Lucy · le framework",
+      "lucy": "Lucy, le framework",
       "lucyDesc": "Cœur ROS 2 (lucy_ros_packages, lucy_embedded_firmware) réuni dans lucy_ws, avec le Lucy Control Panel et une CLI comme interfaces.",
-      "huri": "HuRI · interaction humain-robot",
+      "huri": "HuRI, interaction humain-robot",
       "huriDesc": "Framework d'IA pour la conversation vocale, la mémoire multi-niveaux et l'ancrage cinématique.",
       "github": "Lucy-Robotics sur GitHub",
       "discord": "Rejoindre le Discord",
       "website": "Site web"
     }
+  },
+  "sections": {
+    "featured": "À la une"
   }
 }

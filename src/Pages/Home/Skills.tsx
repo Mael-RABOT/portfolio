@@ -1,72 +1,33 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Card, CardContent, Typography } from '@mui/material';
-import { Reveal } from '../../Components/Motion/Reveal';
-import { SectionHeader, SplitSection } from '../../Components/Section/Section';
+import { Cols, Section } from '../../Components/Section/Section';
 import { PROGRAMMING_LANGUAGES } from '../../data/skills.data';
+import { mm } from '../../theme/glyphs';
 
-const CATEGORIES = ['programmingLanguages', 'tools', 'languages'] as const;
-type Category = (typeof CATEGORIES)[number];
-
+/** Tools as rows: label on the left, values wrapping on the right (lab t2). Spoken languages are in About. */
 const Skills: React.FC = () => {
   const { t } = useTranslation('home');
-  const [active, setActive] = useState<Category>('programmingLanguages');
-
-  const list = (category: Category): string[] => {
-    // shared with the CV (src/data/skills.data.ts)
-    if (category === 'programmingLanguages') return [...PROGRAMMING_LANGUAGES];
-    const value = t(`skills.${category}.list`, { returnObjects: true });
-    return Array.isArray(value) ? (value as string[]) : [];
-  };
+  const tools = t('skills.tools.list', { returnObjects: true });
+  const rows: Array<[string, string[]]> = [
+    [t('skills.programmingLanguages.title'), [...PROGRAMMING_LANGUAGES]],
+    [t('skills.tools.title'), Array.isArray(tools) ? (tools as string[]) : []],
+  ];
 
   return (
-    <SplitSection
-      sticky={false}
-      label={t('skills.eyebrow')}
-      aside={
-        <SectionHeader eyebrow={t('skills.eyebrow')} title={t('skills.title')} intro={t('skills.intro')}>
-          <div className="skill-tabs" role="tablist" aria-label={t('skills.title')}>
-            {CATEGORIES.map((category) => (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                id={`skill-tab-${category}`}
-                aria-selected={active === category}
-                aria-controls="skill-panel"
-                className={`skill-tabs__tab ${active === category ? 'is-active' : ''}`}
-                onClick={() => setActive(category)}
-              >
-                <span>{t(`skills.${category}.title`)}</span>
-                <span className="skill-tabs__count">{list(category).length}</span>
-              </button>
-            ))}
-          </div>
-        </SectionHeader>
-      }
-    >
-      <Reveal>
-        <Card>
-          <CardContent
-            id="skill-panel"
-            role="tabpanel"
-            aria-labelledby={`skill-tab-${active}`}
-            sx={{ p: { xs: 3, md: 5 }, minHeight: { md: 320 } }}
-          >
-            <Typography variant="overline" component="p" sx={{ mb: 3 }}>
-              {t(`skills.${active}.title`)}
-            </Typography>
-            <ul className="skill-cloud">
-              {list(active).map((skill) => (
-                <li key={skill} className="skill-cloud__item chamfer chamfer--sm">
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
-      </Reveal>
-    </SplitSection>
+    <Section id="tools" num="03" title={t('sections.tools')}>
+      <Cols>
+        <dl className="table-rows">
+          {rows.map(([label, items]) => (
+            <div key={label}>
+              <dt>{mm(label)}</dt>
+              <dd>
+                {items.map((item) => <span key={item}>{item}</span>)}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Cols>
+    </Section>
   );
 };
 

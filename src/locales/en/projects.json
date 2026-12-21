@@ -1,8 +1,7 @@
 {
   "header": {
     "eyebrow": "Projects",
-    "title": "Things I've built",
-    "intro": "A selection of school, personal and open-source projects, from game engines and web platforms to robotics."
+    "title": "Projects"
   },
   "list": {
     "label": "Project list",
@@ -35,12 +34,16 @@
   },
   "organizations": {
     "eyebrow": "Organizations",
-    "title": "Teams I build with",
+    "title": "Teams",
     "intro": "Most of my work happens in teams: an open-source robotics association, a student game studio and my own side projects.",
-    "stats": "3 GitHub organizations · 30+ repositories · 50+ contributors",
+    "stats": [
+      "3 GitHub organizations",
+      "30+ repositories",
+      "50+ contributors"
+    ],
     "asm": {
       "title": "ASM Studios",
-      "description": "Group projects built with a passionate team of developers: game engines, automation tools and web applications.",
+      "description": "Our student studio: game engines, automation tools and web apps.",
       "link": "ASM Studios on GitHub"
     },
     "personal": {
@@ -52,13 +55,16 @@
       "p1": "The association behind Lucy, an open-source robotics framework that makes robots simpler to use. One platform, any robot: a single ROS 2 core between the robots and the interfaces that drive them.",
       "p2": "Lucy supports InMoov (the open-source humanoid by Gaël Langevin) and the SO-101 arm today, and new robots and interfaces join as the community grows. Software is licensed under GPL-3.0; hardware contributions follow InMoov's CC BY-NC licence.",
       "pillars": "Projects",
-      "lucy": "Lucy · the framework",
+      "lucy": "Lucy, the framework",
       "lucyDesc": "ROS 2 core (lucy_ros_packages, lucy_embedded_firmware) packaged in lucy_ws, with the Lucy Control Panel and a CLI as interfaces.",
-      "huri": "HuRI · human-robot interaction",
+      "huri": "HuRI, human-robot interaction",
       "huriDesc": "AI framework for speech-to-speech, multi-layer memory and kinematic grounding.",
       "github": "Lucy-Robotics on GitHub",
       "discord": "Join the Discord",
       "website": "Website"
     }
+  },
+  "sections": {
+    "featured": "Featured"
   }
 }

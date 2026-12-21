@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Chip, Link } from "@mui/material";
-import { SectionHeader, SplitSection } from "../Components/Section/Section";
+import { Link } from "@mui/material";
+import { Cols, PageHead, Section } from "../Components/Section/Section";
 import { CONTACT } from "../data/contact.data";
 import "./Pages.css";
 
@@ -11,38 +11,43 @@ const Accessibility: React.FC = () => {
     const { t } = useTranslation('accessibility');
 
     return (
-        <SplitSection
-            tight
-            label={t('title')}
-            aside={
-                <SectionHeader level="h1" eyebrow={t('eyebrow')} title={t('title')} intro={t('intro')}>
-                    <Chip label="WCAG 2.1 AA · RGAA" color="primary" size="small" sx={{ mt: 3 }} />
-                </SectionHeader>
-            }
-        >
-            <article className="prose">
-                <h2>{t('compliance_status.title')}</h2>
-                <p>{t('compliance_status.description')}</p>
+        <>
+            <PageHead title={t('eyebrow')} label="WCAG 2.1 AA, RGAA" lead={<p className="muted">{t('intro')}</p>} />
 
-                <h2>{t('measures.title')}</h2>
-                <p>{t('measures.intro')}</p>
-                <ul className="dash-list" style={{ marginTop: 'var(--space-md)' }}>
-                    {MEASURES.map((key) => <li key={key}>{t(`measures.${key}`)}</li>)}
-                </ul>
+            <Section id="status" num="01" title={t('compliance_status.title')}>
+                <Cols><div className="prose"><p>{t('compliance_status.description')}</p></div></Cols>
+            </Section>
 
-                <h2>{t('non_accessible.title')}</h2>
-                <p>{t('non_accessible.description')}</p>
+            <Section id="measures" num="02" title={t('measures.title')}>
+                <Cols>
+                    <div className="prose">
+                        <p>{t('measures.intro')}</p>
+                        <ul className="points" style={{ marginTop: 'var(--space-md)' }}>
+                            {MEASURES.map((key) => <li key={key}>{t(`measures.${key}`)}</li>)}
+                        </ul>
+                    </div>
+                </Cols>
+            </Section>
 
-                <h2>{t('feedback.title')}</h2>
-                <p>{t('feedback.description')}</p>
-                <p style={{ marginTop: 'var(--space-sm)' }}>
-                    {t('feedback.email')} · <Link href={`mailto:${CONTACT.email}`}>{CONTACT.email}</Link>
-                </p>
+            <Section id="limits" num="03" title={t('non_accessible.title')}>
+                <Cols><div className="prose"><p>{t('non_accessible.description')}</p></div></Cols>
+            </Section>
 
-                <h2>{t('enforcement.title')}</h2>
-                <p>{t('enforcement.description')}</p>
-            </article>
-        </SplitSection>
+            <Section id="feedback" num="04" title={t('feedback.title')}>
+                <Cols>
+                    <div className="prose">
+                        <p>{t('feedback.description')}</p>
+                        <p style={{ marginTop: 'var(--space-sm)' }}>
+                            {t('feedback.email')}: <Link href={`mailto:${CONTACT.email}`}>{CONTACT.email}</Link>
+                        </p>
+                    </div>
+                </Cols>
+            </Section>
+
+            <Section id="enforcement" num="05" title={t('enforcement.title')}>
+                <Cols><div className="prose"><p>{t('enforcement.description')}</p></div></Cols>
+            </Section>
+        </>
     );
 };
 

@@ -1,27 +1,26 @@
 {
   "header": {
     "eyebrow": "Resume",
-    "title": "Experience & education",
-    "intro": "Software engineering, robotics and mentoring: the path so far."
+    "title": "Experience & education"
   },
   "profile": {
     "title": "At a glance",
     "location": "Location",
     "locationValue": "Paris, France",
     "role": "Currently",
-    "roleValue": "Pedagogical mentor at Epitech · Co-founder of Lucy-Robotics",
+    "roleValue": "Pedagogical mentor at Epitech, Co-founder of Lucy-Robotics",
     "focus": "Focus",
     "focusValue": "Full-stack development, robotics, AI, mentoring",
     "contact": "Contact"
   },
   "download": {
-    "en": "Resume · English PDF",
-    "fr": "CV · French PDF",
+    "en": "Resume, English PDF",
+    "fr": "CV, French PDF",
     "web": "View the web version of my resume"
   },
   "experience": {
     "eyebrow": "Experience",
-    "title": "Where I've worked",
+    "title": "Experience",
     "info": "Key facts",
     "links": "Links",
     "stack": "Tech stack",
@@ -30,6 +29,6 @@
   },
   "education": {
     "eyebrow": "Education",
-    "title": "Where I've studied"
+    "title": "Education"
   }
 }

@@ -5,8 +5,8 @@
 
 /* fixed 16:9 frame: nothing shifts while media loads, any aspect ratio fits inside */
 .carousel__viewport {
-  --chamfer-bg: var(--color-bg);
   aspect-ratio: 16 / 9;
+  border: 1px solid var(--color-line-strong);
   overflow: hidden;
   touch-action: pan-y;
   user-select: none;
@@ -15,7 +15,7 @@
 
 /* keyboard focus: arrow keys work, the frame lights up */
 .carousel__viewport:focus-visible {
-  --chamfer-border: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .carousel__viewport.is-draggable {
@@ -28,7 +28,6 @@
 
 .carousel__track {
   position: relative;
-  z-index: 1; /* above the chamfer's pseudo-element background */
   display: flex;
   height: 100%;
   transition: transform var(--motion-base) var(--motion-easing);
@@ -53,34 +52,29 @@
   -webkit-user-drag: none;
 }
 
-/* ← 01 / 04 →  ▬ ▬ ▬ ▬ */
+/* previous  01 / 04  next, then one segment per image */
 .carousel__controls {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
   margin-top: var(--space-sm);
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: var(--size-xs);
 }
 
 .carousel__arrow {
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
+  padding: 5px 10px;
   background: none;
-  border: 1px solid var(--color-line-strong);
-  color: var(--color-text-muted);
+  border: 1px solid var(--color-text);
+  color: var(--color-text);
   font: inherit;
+  text-transform: lowercase;
   cursor: pointer;
-  transition: color var(--motion-fast) var(--motion-easing), border-color var(--motion-fast) var(--motion-easing);
 }
 
-.carousel__arrow:hover,
-.carousel__arrow:focus-visible {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
+.carousel__arrow:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
 }
 
 .carousel__counter {
