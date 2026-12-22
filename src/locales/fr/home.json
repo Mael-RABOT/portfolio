@@ -48,7 +48,7 @@
       "label": "Construire",
       "role": "Co-fondateur & product manager",
       "org": "Lucy-Robotics, Lucy",
-      "summary": "Avec Lucy-Robotics, nous développons Lucy : un framework open source qui simplifie l'utilisation des robots, quel que soit le robot. Je travaille sur l'architecture et je pilote la feuille de route produit.",
+      "summary": "Avec Lucy-Robotics, nous développons Lucy : un framework open source qui simplifie l'utilisation des robots, quel que soit le robot. Je pilote la feuille de route produit, je développe le Control Panel et les outils d'installation, et je participe à la conception de l'architecture.",
       "stats": [
         {
           "value": 2024,
@@ -67,10 +67,12 @@
         }
       ],
       "points": [
-        "Architecture et développement du framework ROS 2 (C++, ros2_control)",
-        "Encadrement d'équipe, priorisation du backlog et planification des sprints",
+        "Gestion de produit et de projet : feuille de route, priorisation du backlog et planification des sprints",
+        "Lucy Control Panel : l'interface web pour voir, bouger et calibrer le robot (React, TypeScript)",
+        "Installeurs, ligne de commande lucy et CI",
+        "Participation à la conception de l'architecture ROS 2",
         "Intégration de matériel open source et prototypage en impression 3D",
-        "Documentation publique, feuille de route et animation de la communauté"
+        "Documentation publique et animation de la communauté"
       ],
       "link": "Découvrir Lucy"
     }
@@ -79,13 +81,13 @@
     "eyebrow": "Projet phare",
     "title": "Lucy",
     "subtitle": "Une plateforme, n'importe quel robot.",
-    "description": "Lucy est un framework robotique open source qui simplifie l'utilisation des robots. Son cœur exécute toute la logique ROS 2 et s'installe en quelques commandes sur macOS, Windows ou Linux. D'un côté, les robots (InMoov et le bras SO-101 aujourd'hui) ; de l'autre, les interfaces de contrôle : le Lucy Control Panel, une CLI, ou celle que vous construirez.",
+    "description": "Lucy est un framework robotique open source qui simplifie l'utilisation des robots. Les mêmes commandes pilotent un émulateur, une simulation Gazebo ou le robot réel, et tout tourne nativement sur Linux, macOS et Windows. D'un côté, les robots (le bras SO-101 et InMoov aujourd'hui) ; de l'autre, les interfaces de contrôle : le Lucy Control Panel, une CLI, ou celle que vous construirez.",
     "status": "En développement actif",
     "cta": "Explorer le projet",
     "diagram": {
       "label": "Architecture de la stack Lucy",
       "hint": "Survolez ou sélectionnez un bloc pour en savoir plus.",
-      "install": "pixi + RoboStack, sans Docker",
+      "install": "Pixi + RoboStack, sans Docker",
       "columns": {
         "interfaces": "Interfaces",
         "core": "Cœur de Lucy",
@@ -94,15 +96,15 @@
       "nodes": {
         "lcp": {
           "title": "Lucy Control Panel",
-          "description": "L'interface principale : une application web pour piloter le robot, bouger chaque actionneur et suivre sa télémétrie en temps réel."
+          "description": "L'interface principale : une application web pour voir, bouger et calibrer le robot, avec la charge, le courant et la température de chaque articulation quand ses moteurs les mesurent."
         },
         "cli": {
           "title": "CLI",
-          "description": "Une interface en ligne de commande fournie avec Lucy, pour scripter et piloter rapidement depuis un terminal."
+          "description": "La commande lucy lance Lucy, ajoute ou retire des modules et vérifie l'installation. Un addon optionnel permet de piloter le robot depuis un terminal."
         },
         "huri": {
           "title": "HuRI, IA",
-          "description": "Notre framework d'IA (conversation vocale, mémoire multi-niveaux, ancrage des gestes) transmet ses intentions au robot via Lucy."
+          "description": "Notre framework d'IA conversationnelle : on lui parle, il répond en texte, voix et gestes. Un pont relie sa voix aux robots Lucy ; les gestes sur le robot sont la prochaine étape."
         },
         "custom": {
           "title": "+ Votre interface",
@@ -110,31 +112,31 @@
         },
         "core": {
           "title": "Cœur de Lucy",
-          "description": "Le cœur de la stack. Il exécute toute la logique ROS 2 (C++, Rust et Python) et expose chaque robot à chaque interface de la même manière."
+          "description": "Le cœur de la stack. Il exécute toute la logique ROS 2 et expose chaque robot à chaque interface de la même manière. Tout est réuni dans un seul dépôt, lucy."
         },
-        "packages": {
-          "title": "lucy_ros_packages",
-          "description": "Les packages ROS 2 de Lucy, basés sur ros2_control : la couche commune entre les interfaces et le matériel."
+        "control": {
+          "title": "ros2_control",
+          "description": "La couche commune entre les interfaces et les articulations. Elle lit la description de chaque robot : son modèle, ses moteurs et ses capteurs."
         },
-        "firmware": {
-          "title": "lucy_embedded_firmware",
-          "description": "Le firmware embarqué dans l'électronique du robot, qui relie la stack ROS 2 aux moteurs et aux capteurs."
+        "backends": {
+          "title": "backends",
+          "description": "Ce qui exécute les commandes : un émulateur (sans robot), la simulation physique Gazebo ou le matériel réel, avec limites de position et protection thermique dans le firmware Rust."
         },
-        "ws": {
-          "title": "lucy_ws",
-          "description": "Le workspace qui rassemble tout, avec scripts Python et installeurs : opérationnel en quelques commandes sur macOS, Windows ou Linux, sans Docker (pixi + RoboStack)."
-        },
-        "inmoov": {
-          "title": "InMoov",
-          "description": "L'humanoïde open source imprimé en 3D créé par Gaël Langevin, notre principale plateforme de développement."
+        "addons": {
+          "title": "addons",
+          "description": "Des modules optionnels, ajoutés en une commande : suivi de la main, bras leader, poses, capteurs, flux vidéo, ou le vôtre."
         },
         "so101": {
           "title": "Bras SO-101",
-          "description": "Un bras robotique open source, déjà pris en charge par Lucy."
+          "description": "Un bras robotique open source et abordable, notre priorité aujourd'hui et le robot le plus stable sur Lucy."
+        },
+        "inmoov": {
+          "title": "InMoov",
+          "description": "L'humanoïde open source imprimé en 3D créé par Gaël Langevin, notre première plateforme. Son support est expérimental."
         },
         "more": {
           "title": "+ Votre robot",
-          "description": "Lucy est indépendante du robot : de nouveaux robots rejoignent la stack à mesure que la communauté grandit."
+          "description": "Lucy est indépendante du robot : décrivez le vôtre dans un package et il rejoint la stack."
         }
       }
     },

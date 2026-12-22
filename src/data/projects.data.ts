@@ -16,30 +16,32 @@ export const LOCAL_PROJECTS: Translatable<Project>[] = [
     stack: 'ROS 2 / C++ / Rust / Python / TypeScript / React',
     description: `> One platform // Any robot
 
-Lucy is an open-source robotics framework that makes robots simpler to use: one ROS 2 core between the robots and the interfaces that drive them.
+Lucy is an open-source robotics framework that makes robots simpler to use: the same commands drive an emulator, a simulation or the real robot.
 
 The problem: every robot comes with its own software stack, so a control interface or an AI layer has to be rewritten for each one. Lucy puts a single core in between: robots plug in on one side, interfaces on the other, and anything written once works with every supported robot.
 
 How it fits together:
-• Core: runs all the ROS 2 logic in C++, Rust and Python. The main packages are lucy_ros_packages (built on ros2_control) and lucy_embedded_firmware.
-• lucy_ws: the workspace that pulls everything together, with Python scripts and installers. A few commands get it running on macOS, Windows or Linux, without Docker (pixi + RoboStack).
-• Robots: InMoov (the open-source humanoid by Gaël Langevin) and the SO-101 arm today, with more to come.
-• Interfaces: the Lucy Control Panel (web app) and a CLI ship with Lucy, and any other interface can be plugged in or built, since everything is open source.
+• Core: runs all the ROS 2 logic on top of ros2_control. Each robot is described in its own package: model, motors and sensors.
+• Backends: an emulator that needs no robot, the Gazebo physics simulation (Linux and macOS), or the real hardware. Position limits and thermal protection run in the Rust firmware.
+• Interfaces: the Lucy Control Panel, a web app to see, move and calibrate the robot, and a CLI. Any other interface can be plugged in or built.
+• Addons: optional modules added with one command, such as hand tracking, a leader arm, poses or video streaming.
+• Robots: the SO-101 arm (stable) and InMoov, the open-source humanoid by Gaël Langevin (experimental). Other robots can be added.
+• Install: everything lives in one repository and runs natively on Linux, macOS and Windows, without Docker (Pixi + RoboStack).
 
-Software is licensed under GPL-3.0; hardware contributions follow InMoov's CC BY-NC licence.`,
-    technologies: ['ROS 2', 'ros2_control', 'C++', 'Rust', 'Python', 'TypeScript', 'React', 'pixi', 'RoboStack', 'URDF', 'InMoov', 'SO-101'],
-    repository: LUCY_LINKS.github,
+Software is licensed under GPL-3.0; robot models keep their own licences.`,
+    technologies: ['ROS 2', 'ros2_control', 'C++', 'Rust', 'Python', 'TypeScript', 'React', 'Gazebo', 'Pixi', 'RoboStack', 'URDF', 'InMoov', 'SO-101'],
+    repository: 'https://github.com/Lucy-Robotics/lucy',
     links: [
       { url: LUCY_LINKS.site, label: 'Website' },
       { url: LUCY_LINKS.docs, label: 'Public documentation' },
       { url: LUCY_LINKS.projects, label: 'Roadmap & development cycle' },
-      { url: 'https://github.com/Lucy-Robotics/lucy_ws', label: 'Lucy workspace (lucy_ws)' },
-      { url: 'https://github.com/Lucy-Robotics/lucy_control_panel', label: 'Lucy Control Panel' },
+      { url: LUCY_LINKS.github, label: 'Lucy-Robotics on GitHub' },
       { url: LUCY_LINKS.discord, label: 'Community Discord' },
     ],
     highlights: [
       'Architecting a modular, robot-agnostic framework on ROS 2',
       'Hardware abstraction in C++ with ros2_control for real-time actuator control',
+      'Same commands on the emulator, in Gazebo and on the real robot',
       'Lucy Control Panel and CLI as ready-to-use interfaces',
       'Open-source community, public documentation, roadmap and issue tracking',
     ],
@@ -47,7 +49,7 @@ Software is licensed under GPL-3.0; hardware contributions follow InMoov's CC BY
       Role: 'Co-founder & product manager',
       Team: "6 Master's (M2) students",
       Started: 'October 2024',
-      Codebase: '~20 repositories',
+      Codebase: 'A single repository since December 2026',
       Status: 'SO-101 support added in Sept. 2026, 2 beta tests done, v1 targeted for Q1 2027',
     },
     fr: {
@@ -56,33 +58,35 @@ Software is licensed under GPL-3.0; hardware contributions follow InMoov's CC BY
         Rôle: 'Co-fondateur & product manager',
         Équipe: '6 étudiants en Master 2',
         Début: 'Octobre 2024',
-        Code: '~20 dépôts',
+        Code: 'Un seul dépôt depuis décembre 2026',
         Statut: 'Support du SO-101 ajouté en sept. 2026, 2 bêta-tests réalisés, v1 prévue pour le T1 2027',
       },
       description: `> Une plateforme // N'importe quel robot
 
-Lucy est un framework robotique open source qui simplifie l'utilisation des robots : un seul cœur ROS 2 entre les robots et les interfaces qui les pilotent.
+Lucy est un framework robotique open source qui simplifie l'utilisation des robots : les mêmes commandes pilotent un émulateur, une simulation ou le robot réel.
 
 Le problème : chaque robot arrive avec sa propre pile logicielle, et une interface de contrôle ou une couche d'IA doit être réécrite pour chacun. Lucy place un cœur unique entre les deux : les robots se branchent d'un côté, les interfaces de l'autre, et ce qui est écrit une fois fonctionne avec tous les robots supportés.
 
 Comment ça s'articule :
-• Le cœur : il exécute toute la logique ROS 2 en C++, Rust et Python. Les principaux packages sont lucy_ros_packages (basé sur ros2_control) et lucy_embedded_firmware.
-• lucy_ws : le workspace qui rassemble tout, avec scripts Python et installeurs. Quelques commandes suffisent pour le lancer sur macOS, Windows ou Linux, sans Docker (pixi + RoboStack).
-• Les robots : InMoov (l'humanoïde open source de Gaël Langevin) et le bras SO-101 aujourd'hui, et d'autres à venir.
-• Les interfaces : le Lucy Control Panel (application web) et une CLI sont fournis avec Lucy, et n'importe quelle autre interface peut être branchée ou développée, puisque tout est open source.
+• Le cœur : il exécute toute la logique ROS 2 au-dessus de ros2_control. Chaque robot est décrit dans son propre package : modèle, moteurs et capteurs.
+• Les backends : un émulateur qui ne demande aucun robot, la simulation physique Gazebo (Linux et macOS) ou le matériel réel. Les limites de position et la protection thermique tournent dans le firmware Rust.
+• Les interfaces : le Lucy Control Panel, une application web pour voir, bouger et calibrer le robot, et une CLI. N'importe quelle autre interface peut être branchée ou développée.
+• Les addons : des modules optionnels ajoutés en une commande, comme le suivi de la main, un bras leader, des poses ou le flux vidéo.
+• Les robots : le bras SO-101 (stable) et InMoov, l'humanoïde open source de Gaël Langevin (expérimental). D'autres robots peuvent être ajoutés.
+• L'installation : tout est réuni dans un seul dépôt et tourne nativement sur Linux, macOS et Windows, sans Docker (Pixi + RoboStack).
 
-Le logiciel est sous licence GPL-3.0 ; les contributions matérielles suivent la licence CC BY-NC d'InMoov.`,
+Le logiciel est sous licence GPL-3.0 ; les modèles de robots gardent leur propre licence.`,
       links: [
         { url: LUCY_LINKS.site, label: 'Site web' },
         { url: LUCY_LINKS.docs, label: 'Documentation publique' },
         { url: LUCY_LINKS.projects, label: 'Feuille de route & cycle de développement' },
-        { url: 'https://github.com/Lucy-Robotics/lucy_ws', label: 'Workspace Lucy (lucy_ws)' },
-        { url: 'https://github.com/Lucy-Robotics/lucy_control_panel', label: 'Lucy Control Panel' },
+        { url: LUCY_LINKS.github, label: 'Lucy-Robotics sur GitHub' },
         { url: LUCY_LINKS.discord, label: 'Discord de la communauté' },
       ],
       highlights: [
         'Architecture d\'un framework modulaire et indépendant du robot, basé sur ROS 2',
         'Abstraction matérielle en C++ avec ros2_control pour le contrôle temps réel des actionneurs',
+        'Mêmes commandes sur l\'émulateur, dans Gazebo et sur le robot réel',
         'Lucy Control Panel et CLI comme interfaces prêtes à l\'emploi',
         'Communauté open source, documentation publique, feuille de route et suivi des tickets',
       ],
@@ -94,15 +98,15 @@ Le logiciel est sous licence GPL-3.0 ; les contributions matérielles suivent la
     name: 'HuRI | Human-Robot Interaction',
     type: 'AI framework',
     status: 'active',
-    stack: 'Python / ROS 2',
-    description: 'AI framework developed at Lucy-Robotics for human-robot interaction: speech-to-speech pipelines, multi-layer memory (short, medium and long term) and kinematic grounding, so robots can converse and move in a natural, context-aware way.',
-    technologies: ['Python', 'Speech-to-Speech', 'Cognitive memory', 'Kinematics', 'ROS 2'],
-    repository: 'https://github.com/Lucy-Robotics/HuRI',
+    stack: 'Python / Ray Serve',
+    description: 'AI framework developed at Lucy-Robotics for human-robot interaction: a realtime conversational pipeline for robots and avatars. Speech goes in, answers come out as text, voice and gestures. One server handles several clients at once, each user has their own memory and documents, and every step is a plugin that can be replaced.',
+    technologies: ['Python', 'Ray Serve', 'Speech-to-Speech', 'LLM', 'RAG', 'Gesture generation'],
+    repository: 'https://github.com/Lucy-Robotics/huri-core',
     fr: {
       name: 'HuRI | Interaction humain-robot',
       type: 'Framework d\'IA',
-      description: 'Framework d\'IA développé chez Lucy-Robotics pour l\'interaction humain-robot : conversation vocale (speech-to-speech), mémoire multi-niveaux (court, moyen et long terme) et ancrage cinématique, pour que les robots dialoguent et bougent de manière naturelle et adaptée au contexte.',
-      technologies: ['Python', 'Speech-to-Speech', 'Mémoire cognitive', 'Cinématique', 'ROS 2'],
+      description: 'Framework d\'IA développé chez Lucy-Robotics pour l\'interaction humain-robot : une chaîne conversationnelle en temps réel pour robots et avatars. On lui parle, il répond en texte, voix et gestes. Un serveur gère plusieurs clients à la fois, chaque utilisateur a sa propre mémoire et ses documents, et chaque étape est un plugin remplaçable.',
+      technologies: ['Python', 'Ray Serve', 'Speech-to-Speech', 'LLM', 'RAG', 'Génération de gestes'],
     },
   },
   {

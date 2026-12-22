@@ -52,13 +52,13 @@
     },
     "lucyRobotics": {
       "title": "Lucy-Robotics",
-      "p1": "The association behind Lucy, an open-source robotics framework that makes robots simpler to use. One platform, any robot: a single ROS 2 core between the robots and the interfaces that drive them.",
-      "p2": "Lucy supports InMoov (the open-source humanoid by Gaël Langevin) and the SO-101 arm today, and new robots and interfaces join as the community grows. Software is licensed under GPL-3.0; hardware contributions follow InMoov's CC BY-NC licence.",
+      "p1": "The association behind Lucy, an open-source robotics framework that makes robots simpler to use. One platform, any robot: the same commands drive an emulator, a simulation or the real robot.",
+      "p2": "We started with InMoov, the open-source humanoid by Gaël Langevin. Our main focus today is the SO-101 arm, and anyone can add their own robot. Software is licensed under GPL-3.0; robot models keep their own licences (CC BY-NC for InMoov).",
       "pillars": "Projects",
       "lucy": "Lucy, the framework",
-      "lucyDesc": "ROS 2 core (lucy_ros_packages, lucy_embedded_firmware) packaged in lucy_ws, with the Lucy Control Panel and a CLI as interfaces.",
+      "lucyDesc": "Robot control on ROS 2, in a single repository: Control Panel, lucy command, backends (emulator, Gazebo, hardware) and addons.",
       "huri": "HuRI, human-robot interaction",
-      "huriDesc": "AI framework for speech-to-speech, multi-layer memory and kinematic grounding.",
+      "huriDesc": "Realtime conversational AI for robots and avatars: speech in, answers out as text, voice and gestures, built from plugins.",
       "github": "Lucy-Robotics on GitHub",
       "discord": "Join the Discord",
       "website": "Website"

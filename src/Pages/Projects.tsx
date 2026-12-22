@@ -143,13 +143,13 @@ const Organizations: React.FC = () => {
                         <Block title={t('organizations.lucyRobotics.pillars')}>
                             <ul className="link-rows">
                                 <li>
-                                    <Link href="https://github.com/Lucy-Robotics/lucy_ws" target="_blank" rel="noopener noreferrer">
+                                    <Link href="https://github.com/Lucy-Robotics/lucy" target="_blank" rel="noopener noreferrer">
                                         {t('organizations.lucyRobotics.lucy')}
                                     </Link>
                                     <p className="muted">{t('organizations.lucyRobotics.lucyDesc')}</p>
                                 </li>
                                 <li>
-                                    <Link href="https://github.com/Lucy-Robotics/HuRI" target="_blank" rel="noopener noreferrer">
+                                    <Link href="https://github.com/Lucy-Robotics/huri-core" target="_blank" rel="noopener noreferrer">
                                         {t('organizations.lucyRobotics.huri')}
                                     </Link>
                                     <p className="muted">{t('organizations.lucyRobotics.huriDesc')}</p>

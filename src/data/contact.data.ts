@@ -14,7 +14,7 @@ export const CONTACT = {
 export const LUCY_LINKS = {
   site: 'https://lucy-robotics.com/',
   docs: 'https://docs.lucy-robotics.com/share/p1x9ikjkhf/p/public-documentation-EExgMX2REV',
-  projects: 'https://projects.sentience-robotics.fr/',
+  projects: 'https://projects.lucy-robotics.com/',
   github: 'https://github.com/Lucy-Robotics',
   discord: 'https://discord.gg/g4KNZ3eeBd',
 } as const;

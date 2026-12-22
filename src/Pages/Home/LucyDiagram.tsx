@@ -7,8 +7,8 @@ import { mm } from '../../theme/glyphs';
 
 type NodeId =
   | 'lcp' | 'cli' | 'huri' | 'custom'
-  | 'core' | 'packages' | 'firmware' | 'ws'
-  | 'inmoov' | 'so101' | 'more';
+  | 'core' | 'control' | 'backends' | 'addons'
+  | 'so101' | 'inmoov' | 'more';
 
 type Column = 'interfaces' | 'core' | 'robots';
 
@@ -42,12 +42,12 @@ const NODES: DiagramNode[] = [
   { id: 'huri', column: 'interfaces', ...COL.interfaces, y: rowY(2), h: ROW_H },
   { id: 'custom', column: 'interfaces', ...COL.interfaces, y: rowY(3), h: ROW_H, ghost: true },
 
-  { id: 'packages', column: 'core', x: CORE.x + 16, w: CORE.w - 32, y: 112, h: 38, inner: true },
-  { id: 'firmware', column: 'core', x: CORE.x + 16, w: CORE.w - 32, y: 160, h: 38, inner: true },
-  { id: 'ws', column: 'core', x: CORE.x + 16, w: CORE.w - 32, y: 226, h: 38, inner: true },
+  { id: 'control', column: 'core', x: CORE.x + 16, w: CORE.w - 32, y: 112, h: 38, inner: true },
+  { id: 'backends', column: 'core', x: CORE.x + 16, w: CORE.w - 32, y: 160, h: 38, inner: true },
+  { id: 'addons', column: 'core', x: CORE.x + 16, w: CORE.w - 32, y: 208, h: 38, inner: true },
 
-  { id: 'inmoov', column: 'robots', ...COL.robots, y: rowY(1) - 32, h: ROW_H },
-  { id: 'so101', column: 'robots', ...COL.robots, y: rowY(2) - 32, h: ROW_H },
+  { id: 'so101', column: 'robots', ...COL.robots, y: rowY(1) - 32, h: ROW_H },
+  { id: 'inmoov', column: 'robots', ...COL.robots, y: rowY(2) - 32, h: ROW_H },
   { id: 'more', column: 'robots', ...COL.robots, y: rowY(3) - 32, h: ROW_H, ghost: true },
 ];
 
@@ -85,8 +85,8 @@ const LucyDiagram: React.FC = () => {
 
   const groups: Array<{ column: Column; ids: NodeId[] }> = [
     { column: 'interfaces', ids: ['lcp', 'cli', 'huri', 'custom'] },
-    { column: 'core', ids: ['core', 'packages', 'firmware', 'ws'] },
-    { column: 'robots', ids: ['inmoov', 'so101', 'more'] },
+    { column: 'core', ids: ['core', 'control', 'backends', 'addons'] },
+    { column: 'robots', ids: ['so101', 'inmoov', 'more'] },
   ];
 
   const coreOn = active === 'core';
@@ -129,7 +129,7 @@ const LucyDiagram: React.FC = () => {
             {t('lucy.diagram.install')}
           </text>
           <text x={CORE.x + 16} y={CORE.y + 276} style={{ fill: coreOn ? c.bg : c.textMuted }} fontFamily={fonts.body} fontSize={TEXT.small}>
-            macOS, Windows, Linux
+            Linux, macOS, Windows
           </text>
         </g>
 

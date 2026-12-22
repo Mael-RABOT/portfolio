@@ -48,7 +48,7 @@
       "label": "Building",
       "role": "Co-founder & product manager",
       "org": "Lucy-Robotics, Lucy",
-      "summary": "With Lucy-Robotics, we build Lucy: an open-source framework that makes robots simpler to use, whatever the robot. I work on the architecture and lead the product roadmap.",
+      "summary": "With Lucy-Robotics, we build Lucy: an open-source framework that makes robots simpler to use, whatever the robot. I lead the product roadmap, develop the Control Panel and the install tools, and help design the architecture.",
       "stats": [
         {
           "value": 2024,
@@ -67,10 +67,12 @@
         }
       ],
       "points": [
-        "ROS 2 framework architecture and development (C++, ros2_control)",
-        "Team leadership, backlog prioritisation and sprint planning",
+        "Product and project management: roadmap, backlog prioritisation and sprint planning",
+        "Lucy Control Panel: the web interface to see, move and calibrate the robot (React, TypeScript)",
+        "Installers, lucy command line and CI",
+        "Help on the ROS 2 architecture design",
         "Open-source hardware integration and 3D-printed prototyping",
-        "Public documentation, roadmap and community management"
+        "Public documentation and community management"
       ],
       "link": "Discover Lucy"
     }
@@ -79,13 +81,13 @@
     "eyebrow": "Featured project",
     "title": "Lucy",
     "subtitle": "One platform, any robot.",
-    "description": "Lucy is an open-source robotics framework that makes robots simpler to use. Its core runs all the ROS 2 logic and installs in a few commands on macOS, Windows or Linux. Robots plug in on one side (InMoov and the SO-101 arm today), control interfaces on the other: the Lucy Control Panel, a CLI, or one you build yourself.",
+    "description": "Lucy is an open-source robotics framework that makes robots simpler to use. The same commands drive an emulator, a Gazebo simulation or the real robot, and it runs natively on Linux, macOS and Windows. Robots plug in on one side (the SO-101 arm and InMoov today), control interfaces on the other: the Lucy Control Panel, a CLI, or one you build yourself.",
     "status": "Active development",
     "cta": "Explore the project",
     "diagram": {
       "label": "Architecture of the Lucy stack",
       "hint": "Hover or select a block to learn more.",
-      "install": "pixi + RoboStack, no Docker",
+      "install": "Pixi + RoboStack, no Docker",
       "columns": {
         "interfaces": "Interfaces",
         "core": "Lucy core",
@@ -94,15 +96,15 @@
       "nodes": {
         "lcp": {
           "title": "Lucy Control Panel",
-          "description": "The main interface: a web app to drive the robot, move each actuator and follow its telemetry in real time."
+          "description": "The main interface: a web app to see, move and calibrate the robot, with the load, current and temperature of each joint when its motors report them."
         },
         "cli": {
           "title": "CLI",
-          "description": "A command-line interface shipped with Lucy, for scripting and quick control from a terminal."
+          "description": "The lucy command starts Lucy, adds or removes modules and checks the install. An optional addon controls the robot from a terminal."
         },
         "huri": {
           "title": "HuRI, AI",
-          "description": "Our AI framework (speech-to-speech, multi-layer memory, gesture grounding) sends its intentions to the robot through Lucy."
+          "description": "Our conversational AI framework: speech in, answers out as text, voice and gestures. A bridge connects its voice to Lucy robots; gestures on the robot come next."
         },
         "custom": {
           "title": "+ Your interface",
@@ -110,31 +112,31 @@
         },
         "core": {
           "title": "Lucy core",
-          "description": "The heart of the stack. It runs all the ROS 2 logic (C++, Rust and Python) and exposes every robot to every interface the same way."
+          "description": "The heart of the stack. It runs all the ROS 2 logic and exposes every robot to every interface the same way. Everything lives in a single repository, lucy."
         },
-        "packages": {
-          "title": "lucy_ros_packages",
-          "description": "Lucy's custom ROS 2 packages, built on ros2_control: the common layer between interfaces and hardware."
+        "control": {
+          "title": "ros2_control",
+          "description": "The common layer between the interfaces and the joints. It reads the description of each robot: its model, motors and sensors."
         },
-        "firmware": {
-          "title": "lucy_embedded_firmware",
-          "description": "The firmware running on the robot's electronics, linking the ROS 2 stack to motors and sensors."
+        "backends": {
+          "title": "backends",
+          "description": "What executes the commands: an emulator (no robot needed), the Gazebo physics simulation, or the real hardware, with position limits and thermal protection in the Rust firmware."
         },
-        "ws": {
-          "title": "lucy_ws",
-          "description": "The workspace that pulls everything together, with Python scripts and installers: up and running in a few commands on macOS, Windows or Linux, without Docker (pixi + RoboStack)."
-        },
-        "inmoov": {
-          "title": "InMoov",
-          "description": "The open-source 3D-printed humanoid created by Gaël Langevin, our main development platform."
+        "addons": {
+          "title": "addons",
+          "description": "Optional modules added with one command: hand tracking, leader arm, poses, sensors, video streaming, or your own."
         },
         "so101": {
           "title": "SO-101 arm",
-          "description": "An open-source robotic arm, supported by Lucy today."
+          "description": "An affordable open-source robotic arm, our main focus today and the most stable robot on Lucy."
+        },
+        "inmoov": {
+          "title": "InMoov",
+          "description": "The open-source 3D-printed humanoid created by Gaël Langevin, our first platform. Support is experimental."
         },
         "more": {
           "title": "+ Your robot",
-          "description": "Lucy is robot-agnostic: new robots join the stack as the community grows."
+          "description": "Lucy is robot-agnostic: describe your robot in a package and it joins the stack."
         }
       }
     },
