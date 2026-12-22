@@ -16,7 +16,7 @@
       "label": "Accompagner",
       "role": "Mentor pédagogique",
       "org": "Epitech International, Paris",
-      "summary": "J'accompagne des étudiants internationaux en échange et des étudiants en Master of Science (MSc 1 & 2) tout au long de leurs projets : revues de code, soutenances et suivi individuel.",
+      "summary": "J'accompagne des étudiants internationaux en échange et des étudiants en Master of Science (MSc 1 & 2) tout au long de leurs projets : revues de code, soutenances et suivi individuel. Je coordonne aussi le programme : plannings, intervenants externes et visites dans les entreprises de nos alternants.",
       "stats": [
         {
           "value": 150,
@@ -39,7 +39,8 @@
         "Revues de code et soutenances en C, C++, Python, TypeScript/Vue.js, Elixir et DevOps",
         "Mentorat socratique : autonomie, réflexion architecturale et méthodes de debug",
         "Suivi individuel : organisation, méthodes de travail et bien-être",
-        "En coulisses : préparation des plannings d'activités et coordination avec les autres services (responsables Erasmus, professeurs de français, administration, etc.)"
+        "Coordination : plannings d'activités, intervenants externes, convocations et processus internes, avec les responsables Erasmus, les professeurs de français et l'administration",
+        "Visites en entreprise pour les alternants en MSc : je me charge du suivi technique, la responsable des relations entreprises du suivi légal"
       ],
       "link": "Voir l'expérience complète"
     },

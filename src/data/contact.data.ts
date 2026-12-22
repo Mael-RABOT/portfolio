@@ -20,8 +20,8 @@ export const LUCY_LINKS = {
 } as const;
 
 export const RESUME_PDF = {
-  en: { href: '/resume_en.pdf', fileName: 'Mael_RABOT_Resume_EN.pdf' },
-  fr: { href: '/resume.pdf', fileName: 'Mael_RABOT_CV_FR.pdf' },
+  en: { href: '/MaelRABOT_resume_en.pdf', fileName: 'MaelRABOT_resume_en.pdf' },
+  fr: { href: '/MaelRABOT_resume_fr.pdf', fileName: 'MaelRABOT_resume_fr.pdf' },
 } as const;
 
 /** Hosting provider, shown on the legal notice page (LCEN art. 6) */

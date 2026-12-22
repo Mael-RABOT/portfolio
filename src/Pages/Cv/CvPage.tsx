@@ -42,7 +42,7 @@ const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title
 
 /**
  * Printable CV: an A4 sheet rendered from `src/data/cv.data.ts`.
- * `npm run cv:pdf` prints this page to `public/resume_en.pdf` / `public/resume.pdf`.
+ * `npm run cv:pdf` prints this page to `public/MaelRABOT_resume_en.pdf` / `public/MaelRABOT_resume_fr.pdf`.
  */
 const CvPage: React.FC = () => {
   const { lang } = useParams();

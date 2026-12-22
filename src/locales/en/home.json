@@ -16,7 +16,7 @@
       "label": "Mentoring",
       "role": "Pedagogical mentor",
       "org": "Epitech International, Paris",
-      "summary": "I mentor international exchange students and Master of Science (MSc 1 & 2) students throughout their projects: code reviews, project defenses and one-to-one follow-up.",
+      "summary": "I mentor international exchange students and Master of Science (MSc 1 & 2) students throughout their projects: code reviews, project defenses and one-to-one follow-up. I also coordinate the program: planning, external speakers and visits to the companies employing our work-study students.",
       "stats": [
         {
           "value": 150,
@@ -39,7 +39,8 @@
         "Code reviews and project defenses in C, C++, Python, TypeScript/Vue.js, Elixir and DevOps",
         "Socratic mentoring: building autonomy, architectural thinking and debugging habits",
         "Individual follow-up: organisation, work habits and well-being",
-        "Behind the scenes: preparing activity schedules and coordinating with other teams (Erasmus managers, French teachers, administration, etc.)"
+        "Coordination: activity schedules, external speakers, academic summons and internal processes, with Erasmus managers, French teachers and administration",
+        "Company visits for MSc work-study students: I cover the technical follow-up, the head of business relations the legal one"
       ],
       "link": "See the full experience"
     },

@@ -90,7 +90,8 @@ export const CV: Record<Language, Cv> = {
           'Run technical code reviews and project defenses across C, C++, Python, TypeScript/Vue.js, Elixir and DevOps',
           'Apply Socratic mentoring to build autonomy, architectural thinking and debugging skills rather than handing over solutions',
           'Evaluate software architecture, code quality, testing and design patterns; follow each student on organization, work habits and well-being',
-          'Coordinate the program behind the scenes: activity schedules and liaison with Erasmus managers, French teachers and administration',
+          'Act as pedagogical coordinator: planning, external speakers, academic summons, writing and updating internal processes',
+          'Visit companies employing MSc work-study students with the head of business relations; I lead the technical follow-up',
         ],
       },
       {
@@ -99,10 +100,10 @@ export const CV: Record<Language, Cv> = {
         url: LUCY_LINKS.site,
         meta: 'Lyon, France, 10.2024 / present, Non-profit association',
         bullets: [
-          'Co-founded the association behind Lucy, an open-source robotics framework: one ROS 2 core between robots and the interfaces that drive them',
-          'Lead the product roadmap and engineering teams: backlog prioritization, sprint planning and agile delivery with Kanban',
-          'Contribute to the ROS 2 framework architecture and its technical documentation',
-          'Drive open-source hardware integration and 3D-printed prototyping',
+          'Co-founded the association behind Lucy, open-source software to control any robot, on real hardware and in simulation',
+          'Product manager and owner: roadmap, backlog, sprint planning, Kanban',
+          'Develop the Lucy Control Panel, the web interface to see, move and calibrate the robot (React, TypeScript)',
+          'Build the installers, the lucy command line and the CI; contribute to the ROS 2 architecture design',
         ],
       },
       {
@@ -143,23 +144,23 @@ export const CV: Record<Language, Cv> = {
         title: 'Lucy: open-source robotics framework',
         org: 'Lucy-Robotics',
         url: LUCY_LINKS.site,
-        meta: 'Active, ROS 2, ros2_control, C++, Rust, Python, TypeScript, React, lucy-robotics.com',
-        summary: '> One platform // Any robot. A common layer between robot hardware and the tools that drive it, so the same software works whatever the robot.',
+        meta: 'Active, ROS 2 Jazzy, ros2_control, Rust, C++, Python, TypeScript, React, github.com/Lucy-Robotics/lucy',
+        summary: 'One platform, any robot: the same commands drive the emulator, the Gazebo simulation or the real robot.',
         bullets: [
-          'Core: all the ROS 2 logic in C++, Rust and Python; main packages lucy_ros_packages (built on ros2_control) and lucy_embedded_firmware',
-          'lucy_ws: one workspace with Python scripts and installers, running in a few commands on macOS, Windows and Linux without Docker (pixi + RoboStack)',
-          'Robots supported today: InMoov (open-source 3D-printed humanoid by Gaël Langevin) and the SO-101 arm; robot-agnostic by design',
-          'Interfaces: Lucy Control Panel (React / TypeScript web app for real-time control and telemetry), a CLI, and any custom interface',
-          'Open-source ecosystem: GPL-3.0 software, CC BY-NC hardware, public documentation, roadmap, issue tracking and Discord community',
+          'Control Panel: web interface to see, move and calibrate the robot, with live load, current and temperature for each joint',
+          'Runs natively on Linux, macOS and Windows without Docker (Pixi + RoboStack); installed and managed with the lucy command (CLI and TUI)',
+          'Modular: robots, backends and addons (teleoperation, poses, camera streams) are added with one command',
+          'Robots: SO-ARM101 arm (stable), InMoov humanoid by Gaël Langevin (experimental); position limits and thermal protection in the Rust firmware',
+          'Open source (GPL-3.0), with public documentation and a Discord community',
         ],
       },
       {
         title: 'HuRI: human-robot interaction',
         org: 'Lucy-Robotics',
-        url: 'https://github.com/Lucy-Robotics/HuRI',
-        meta: 'Active, Python, ROS 2, github.com/Lucy-Robotics/HuRI',
+        url: 'https://github.com/Lucy-Robotics/huri-core',
+        meta: 'Active, Python, Ray Serve, github.com/Lucy-Robotics/huri-core',
         bullets: [
-          'AI framework for speech-to-speech conversation, multi-layer memory (short, medium, long term) and kinematic grounding, so robots converse and move naturally',
+          'Realtime conversational AI for robots and avatars: speech in, answers out as text, voice and gestures, built from plugins, with a memory for each user',
         ],
       },
       {
@@ -284,7 +285,8 @@ export const CV: Record<Language, Cv> = {
         bullets: [
           'Accompagnement de 150+ étudiants en échange venus de 25 pays et d\'étudiants en MSc 1 & 2, par projets et en anglais',
           'Revues de code et soutenances en C, C++, Python, TypeScript/Vue.js, Elixir et DevOps ; mentorat socratique',
-          'Coordination du programme : plannings d\'activités, lien avec les responsables Erasmus, professeurs de français et l\'administration',
+          'Rôle de coordinateur pédagogique : plannings, intervenants externes, convocations, rédaction et mise à jour des processus internes',
+          'Visites en entreprise des alternants en MSc avec la responsable des relations entreprises : je suis chargé du suivi technique',
         ],
       },
       {
@@ -293,8 +295,8 @@ export const CV: Record<Language, Cv> = {
         url: LUCY_LINKS.site,
         meta: 'Lyon, 10.2024 / aujourd\'hui, Association loi 1901',
         bullets: [
-          'Pilotage de la feuille de route produit et des équipes : priorisation du backlog, sprints, Kanban',
-          'Contribution à l\'architecture du framework ROS 2, à sa documentation et au prototypage matériel en impression 3D',
+          'Gestion de projet et de produit : feuille de route, priorisation du backlog, sprints, Kanban',
+          'Développement du Lucy Control Panel (React, TypeScript), des installeurs, de la CLI et de la CI ; participation à l\'architecture ROS 2',
         ],
       },
       {
@@ -305,7 +307,6 @@ export const CV: Record<Language, Cv> = {
         bullets: [
           'Développement et maintenance de solutions SaaS pour les audioprothésistes (TypeScript, Node.js, React)',
           'Administration PostgreSQL et optimisation des requêtes ; déploiement d\'un back-office ForestAdmin',
-          'Intégration continue et maintenance en production (Docker)',
         ],
       },
       {
@@ -332,11 +333,11 @@ export const CV: Record<Language, Cv> = {
         title: 'Lucy : framework robotique open source',
         org: 'Lucy-Robotics',
         url: LUCY_LINKS.site,
-        meta: 'ROS 2, ros2_control, C++, Rust, Python, TypeScript, React, lucy-robotics.com',
-        summary: '> Une plateforme // N\'importe quel robot. Une couche commune entre le matériel et les outils qui le pilotent.',
+        meta: 'ROS 2, ros2_control, Rust, C++, Python, TypeScript, React, lucy-robotics.com',
+        summary: 'Une plateforme, n\'importe quel robot : les mêmes commandes pilotent l\'émulateur, la simulation Gazebo ou le robot réel.',
         bullets: [
-          'Cœur ROS 2 (lucy_ros_packages, lucy_embedded_firmware) ; installation en quelques commandes sur macOS, Windows et Linux, sans Docker',
-          'Robots : InMoov et bras SO-101 ; interfaces : Lucy Control Panel (application web React), CLI, framework d\'IA HuRI',
+          'Interface web (Control Panel), CLI et addons (téléopération, caméras) ; natif sur Linux, macOS et Windows, sans Docker',
+          'Robots : bras SO-ARM101 (stable) et humanoïde InMoov (expérimental) ; IA conversationnelle avec HuRI',
         ],
       },
     ],
